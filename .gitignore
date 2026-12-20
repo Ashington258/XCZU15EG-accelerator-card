@@ -57,3 +57,15 @@ Project Outputs for */
 *.tmp
 *.bak
 ~$*
+
+# ---- 第三方参考设计资料（本地保留，不推送）----
+hardware/powerdesign/resource/reference-designs/HW_F25_9EG_15EG/
+hardware/powerdesign/resource/reference-designs/open-source-netlist/
+hardware/powerdesign/resource/reference-designs/images/
+hardware/powerdesign/resource/archives/
+
+# ---- MinerU 转换中间产物 ----
+hardware/powerdesign/resource/datasheet-md/_raw/
+hardware/powerdesign/resource/datasheet-md/_logs/
+hardware/powerdesign/resource/datasheet-md/_sources/mlk-cm05-core-manual-p17-27.pdf
+hardware/powerdesign/resource/datasheet-md/_sources/mlk-cm05-adj-voltage-note.pdf
