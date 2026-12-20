@@ -1,0 +1,98 @@
+<mxfile host="app.diagrams.net" modified="2026-12-20T19:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="power-tree-xczu15eg" name="Power Tree">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="XCZU15EG Accelerator Card — Power Tree (Architecture Review)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="760" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="12 V input • XCZU15EG -1 • VCCINT = 0.85 V • DDR4 MT40A1G16TB-062E:F: VDD/VDDQ = 1.2 V, VPP = 2.5 V • PS/PL DDR VTT/VREF separated" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#f97316;fontColor=#9a3412;fontSize=12;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="75" width="760" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="input" value="Board Input&#xa;12 V&#xa;Connector / upstream source" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#111827;fontColor=#ffffff;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="55" y="300" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="protection" value="Input protection&#xa;Fuse / hot-swap or current limit&#xa;Surge + EMI filter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e5e7eb;strokeColor=#6b7280;fontColor=#111827;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="285" y="300" width="190" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vccint_group" value="VCCINT high-current point of load" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;dashed=1;fontColor=#991b1b;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingTop=10;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="535" y="155" width="355" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="d24a0" value="TPS546D24A #0&#xa;40 A class&#xa;PMBus / stack phase" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="560" y="215" width="145" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="d24a1" value="TPS546D24A #1&#xa;40 A class&#xa;PMBus / stack phase" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="720" y="215" width="145" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="vccint_out" value="VCCINT&#xa;0.85 V target&#xa;50–60 A design point&#xa;80 A class device capacity&#xa;Remote sense at XCZU15EG" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fecaca;strokeColor=#b91c1c;fontColor=#7f1d1d;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="610" y="345" width="205" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pmic" value="TPS6508640&#xa;Exact OTP / pre-programmed variant TBD&#xa;I²C control + PG / EN / sequencing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="535" y="535" width="355" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="aux_group" value="XCZU15EG auxiliary power domains — target voltages fixed, TPS6508640 output mapping pending" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;dashed=1;fontColor=#1e40af;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingTop=10;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="940" y="135" width="425" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="pslp" value="PS low-power domain&#xa;VCC_PSINTLP = 0.85 V&#xa;Core rail branch&#xa;Current: to be budgeted" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="970" y="195" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="psfp" value="PS full-power domain&#xa;VCC_PSINTFP = 0.85 V&#xa;VCC_PSINTFP_DDR = 0.85 V&#xa;VCC_PSINTFP_DDR tied to VCC_PSINTFP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="195" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="auxpll" value="PS auxiliary / PLL&#xa;VCC_PSAUX = 1.8 V&#xa;VCC_PSPLL = 1.2 V&#xa;Separate filtered rails" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="970" y="315" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="plaux" value="PL auxiliary / PLL&#xa;VCCAUX = 1.8 V&#xa;VCCAUX_IO tied to VCCAUX&#xa;VCCPL/PLL rails as used" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="315" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="io" value="I/O supplies&#xa;VCCO_MIO&#xa;VCCO_PL banks&#xa;Set by interface voltage: TBD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="970" y="435" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ddr" value="DDR4: MT40A1G16TB-062E:F&#xa;VDD / VDDQ = 1.2 V&#xa;PS DDR: VPP = 2.5 V, VTT/VREF = 0.6 V nominal&#xa;PL DDR: VPP = 2.5 V, TPS51200 VTT/VREF = 0.6 V nominal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="435" width="175" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fpga" value="XCZU15EG&#xa;Zynq UltraScale+ MPSoC&#xa;PS + PL domains" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1435" y="300" width="190" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ddr_load" value="DDR memory&#xa;Device selection TBD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#6b7280;fontColor=#111827;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1435" y="475" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="System controller / debug header&#xa;PMBus → TPS546D24A&#xa;I²C → TPS6508640" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="535" y="705" width="355" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Solid power path&#xa;Dashed outline = grouped rails / pending mapping&#xa;TBD values must be replaced from AMD power tables, package selection and DDR choice" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#9ca3af;fontColor=#374151;fontSize=12;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="940" y="690" width="685" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_input_protection" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#111827;endArrow=block;endFill=1;" edge="1" parent="1" source="input" target="protection"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_protect_d0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#dc2626;endArrow=block;endFill=1;" edge="1" parent="1" source="protection" target="d24a0"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_protect_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#dc2626;endArrow=block;endFill=1;" edge="1" parent="1" source="protection" target="d24a1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_d0_out" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#dc2626;endArrow=block;endFill=1;" edge="1" parent="1" source="d24a0" target="vccint_out"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_d1_out" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#dc2626;endArrow=block;endFill=1;" edge="1" parent="1" source="d24a1" target="vccint_out"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_vccint_fpga" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#b91c1c;endArrow=block;endFill=1;" edge="1" parent="1" source="vccint_out" target="fpga"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_protect_pmic" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#2563eb;endArrow=block;endFill=1;" edge="1" parent="1" source="protection" target="pmic"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_pmic_pslp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563eb;endArrow=block;endFill=1;" edge="1" parent="1" source="pmic" target="pslp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_pmic_psfp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563eb;endArrow=block;endFill=1;" edge="1" parent="1" source="pmic" target="psfp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_pmic_auxpll" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563eb;endArrow=block;endFill=1;" edge="1" parent="1" source="pmic" target="auxpll"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_pmic_plaux" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563eb;endArrow=block;endFill=1;" edge="1" parent="1" source="pmic" target="plaux"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_pmic_io" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563eb;endArrow=block;endFill=1;" edge="1" parent="1" source="pmic" target="io"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_pmic_ddr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563eb;endArrow=block;endFill=1;" edge="1" parent="1" source="pmic" target="ddr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_pslp_fpga" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endFill=1;" edge="1" parent="1" source="pslp" target="fpga"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_psfp_fpga" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endFill=1;" edge="1" parent="1" source="psfp" target="fpga"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_auxpll_fpga" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endFill=1;" edge="1" parent="1" source="auxpll" target="fpga"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_plaux_fpga" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endFill=1;" edge="1" parent="1" source="plaux" target="fpga"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_io_fpga" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endFill=1;" edge="1" parent="1" source="io" target="fpga"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_ddr_fpga" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endFill=1;" edge="1" parent="1" source="ddr" target="fpga"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_ddr_mem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6b7280;endArrow=block;endFill=1;" edge="1" parent="1" source="ddr" target="ddr_load"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_ctrl_d24" value="PMBus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d97706;fontColor=#92400e;endArrow=open;" edge="1" parent="1" source="ctrl" target="d24a0"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_ctrl_pmic" value="I²C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#d97706;fontColor=#92400e;endArrow=open;" edge="1" parent="1" source="ctrl" target="pmic"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
