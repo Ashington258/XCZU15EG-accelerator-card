@@ -1,0 +1,11 @@
+* ngspice smoke test
+V1 in 0 DC 1
+R1 in out 1k
+C1 out 0 1u
+.tran 1u 5m
+.control
+run
+wrdata 'hardware/powerdesign/reports/vccint-first-simulation/data/ngspice_smoke.csv' v(out)
+quit
+.endc
+.end

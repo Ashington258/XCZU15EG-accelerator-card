@@ -1,0 +1,7 @@
+frequency_khz,inductor_uH,output_current_A,phase_current_A,inductor_ripple_A,ripple_percent,peak_current_A,rms_current_A,evidence
+325,0.33,50,25,7.364,29.46,28.682,25.089,calculated
+325,0.27,60,30,9.000,30.00,34.500,30.114,calculated
+375,0.27,50,25,7.800,31.20,28.900,25.101,calculated
+375,0.27,60,30,7.800,26.00,33.900,30.084,calculated
+450,0.234,60,30,7.500,25.00,33.750,30.078,calculated
+550,0.16,60,30,8.975,29.92,34.488,30.223,calculated

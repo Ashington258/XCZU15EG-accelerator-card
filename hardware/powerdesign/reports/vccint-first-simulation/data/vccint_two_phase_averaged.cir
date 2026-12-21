@@ -1,0 +1,24 @@
+* VCCINT first-pass averaged two-phase equivalent power-stage model
+* NGSpice simulation, fixed average duty source. Not an IC-level TPS546D24A model.
+.param VOUT=0.85
+.param LPH=0.27u
+.param COUT=2200u
+.param ESR=1m
+.param TSTOP=4m
+V_A sa 0 {VOUT}
+V_B sb 0 {VOUT}
+L_A sa pa {LPH}
+L_B sb pb {LPH}
+R_A pa out 1m
+R_B pb out 1m
+C_ESR out cout_int {COUT}
+R_ESR cout_int 0 {ESR}
+I_LOAD out 0 PWL(0 0.01 1m 0.01 1.001m 50 2m 50 2.001m 60 4m 60)
+.options method=gear reltol=1e-4 abstol=1e-9 vntol=1e-6
+.tran 1u {TSTOP}
+.control
+run
+wrdata vccint_two_phase_averaged.csv time v(out) i(L_A) i(L_B)
+quit
+.endc
+.end

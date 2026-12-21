@@ -1,0 +1,59 @@
+* VCCINT first-pass two-phase equivalent power-stage model
+* This is an averaged-control-free switching power-stage model.
+* It is not a TPS546D24A behavioral or transistor-level model.
+.param VIN=12
+.param VOUT_TARGET=0.85
+.param FSW=375k
+.param TPER={1/FSW}
+.param DUTY={VOUT_TARGET/VIN}
+.param LPH=0.27u
+.param COUT=2200u
+.param ESR=1m
+.param RLOAD_LOW={VOUT_TARGET/50}
+.param RLOAD_HIGH={VOUT_TARGET/60}
+
+V_IN vin 0 {VIN}
+
+* Phase A, 0 degrees
+VGA ga 0 pulse(0 5 0 2n 2n {DUTY*TPER} {TPER})
+VGA_B gab 0 pulse(5 0 0 2n 2n {DUTY*TPER} {TPER})
+S_HA vin swa ga 0 SWMOD
+S_LA swa 0 gab 0 SWMOD
+L_A swa pha {LPH}
+
+* Phase B, 180 degrees
+VGB gb 0 pulse(0 5 {TPER/2} 2n 2n {DUTY*TPER} {TPER})
+VGB_B gbb 0 pulse(5 0 {TPER/2} 2n 2n {DUTY*TPER} {TPER})
+S_HB vin swb gb 0 SWMOD
+S_LB swb 0 gbb 0 SWMOD
+L_B swb phb {LPH}
+
+R_A pha out 1u
+R_B phb out 1u
+C_ESR out cout_int {COUT}
+R_ESR cout_int 0 {ESR}
+
+* 50 A to 60 A load step at 2 ms
+I_LOAD out 0 PWL(0 0.01 1m 0.01 1.001m {VOUT_TARGET/RLOAD_LOW} 2m {VOUT_TARGET/RLOAD_LOW} 2.001m {VOUT_TARGET/RLOAD_HIGH} 4m {VOUT_TARGET/RLOAD_HIGH})
+
+.model SWMOD SW(Ron=1m Roff=1G Vt=2.5 Vh=0.1)
+.options method=gear reltol=1e-4 abstol=1e-9 vntol=1e-6
+.tran 50n 4m startup
+
+.control
+run
+set wr_singlescale
+wrdata vccint_two_phase_equivalent.raw.csv time v(out) i(L_A) i(L_B) v(swa) v(swb)
+meas tran vout_avg FIND v(out) AT=1.5m
+meas tran vout_pre FIND v(out) AT=1.999m
+meas tran vout_post FIND v(out) AT=2.002m
+meas tran vout_min MIN v(out) FROM=2m TO=2.2m
+meas tran vout_max MAX v(out) FROM=2m TO=2.2m
+meas tran ia_avg AVG i(L_A) FROM=1.5m TO=1.9m
+meas tran ib_avg AVG i(L_B) FROM=1.5m TO=1.9m
+meas tran ia_post_avg AVG i(L_A) FROM=3m TO=3.9m
+meas tran ib_post_avg AVG i(L_B) FROM=3m TO=3.9m
+write vccint_two_phase_equivalent.raw v(out) i(L_A) i(L_B) v(swa) v(swb)
+quit
+.endc
+.end
