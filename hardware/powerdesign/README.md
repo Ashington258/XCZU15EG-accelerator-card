@@ -4,6 +4,11 @@
 
 - [XCZU15EG 电源域配置结论](xczu15eg-power-domain-conclusion.md)
 - [电源域规划与执行顺序](power-domain-plan.md)
+- [VCCINT 设计计划](vccint-design-plan.md)
+- [VCCINT 第一轮设计输入冻结表](vccint-design-inputs.md)
+- [VCCINT TI 计算器回填结果](calculator-results/vccint-calculator-results.md)
+- [TPS74901 与低噪声 LDO 选型](resource/TPS74901/README.md)
+- [PCIe 与光模块 MGT 电源链分析](mgt-power-chain-analysis.md)
 
 XCZU15EG 采用“高电流核心电源 + 专用 MPSoC PMIC”的架构。VCCINT 由两颗 TPS546D24A 堆叠供电，TPS6508640 负责其余低、中电流电源域和系统时序。
 
@@ -35,7 +40,15 @@ XCZU15EG 采用“高电流核心电源 + 专用 MPSoC PMIC”的架构。VCCINT
 
 ### TPS6508640 辅助电源
 
-- 先锁定 XCZU15EG 对应的 TPS6508640 预编程型号和输入电压范围，再分配每个降压、LDO、负载开关和 VTT 输出。
+TPS6508640 负责辅助电源和时序，但 Power Tree 不能只画出 PMIC 本体。米联客参考设计表明，以下二级电源也需要显式画出：
+
+- PL DDR 的 TPS51200 类 VTT/VREF 终端器件。
+- DDR4 的 2.5 V VPP 电源。若 PMIC 输出能力或 OTP 映射不满足，增加独立 2.5 V 稳压器。
+- MGT 的 0.9 V、1.2 V 和 1.8 V 低噪声支路。参考设计采用降压前级加低噪声 LDO，只有启用对应 MGT 资源时才装配。
+- VCCADC 1.8 V 和 VREFP 1.25 V 的 System Monitor 小电源。
+- 不同 VCCO bank 的独立电源和必要的负载开关。
+
+先锁定 XCZU15EG 对应的 TPS6508640 预编程型号和输入电压范围，再分配每个降压、LDO、负载开关和 VTT 输出。
 - 由 TPS6508640 产生的 PG、EN、RESET/中断信号应与 XCZU15EG 的 POR、PS、复位和系统控制逻辑建立明确关系。
 - TPS6508640 的 I²C 总线与 TPS546D24A 的 PMBus 分开布线和寻址。若系统控制器需要访问两条总线，应在原理图上明确主控、上拉电压、地址和故障隔离方式。
 - 对所有未使用输出按数据手册要求处理，不能悬空或自行短接。

@@ -79,6 +79,16 @@ TPS6508640 适合承担以下类别：
 - 1.2 V 类电源，包括 VCC_PSPLL、VMGTAVTT、VMGTAVTTRCAL 的候选供电。
 - VCCO_PSDDR、VCCO_PSIO 和部分 PL VCCO 的候选供电。
 - PS DDR VTT、负载开关、PG、EN 和系统时序控制。
+- VCCADC 1.8 V 与 VREFP 1.25 V 的 System Monitor 供电和参考电压。
+
+米联客参考设计还使用了独立的 MGT 二级电源链路。若本项目启用 PL MGT/GTH/GTY 或对应高速接口，应在 TPS6508640 之外预留：
+
+- MGTAVCC 0.9 V 的独立降压或低噪声 LDO。
+- MGTAVTT 1.2 V 的独立低噪声电源。
+- VMGTVCCAUX 1.8 V 的独立过滤支路。
+- 必要时增加 1.2 V 前级和 LDO 后级，以满足噪声和压差要求。
+
+若当前版本不使用这些 MGT 资源，可以在原理图中保留“未装/不使用”的条件支路，并按 DS925 对未使用电源引脚处理。
 - PL DDR 的 VTT/VREF 建议采用独立 TPS51200 类终端器件。
 
 这些候选分组需要分别加滤波和测试点。不同噪声要求、不同负载和不同上电依赖的电源不能只因为电压相同就直接合并。

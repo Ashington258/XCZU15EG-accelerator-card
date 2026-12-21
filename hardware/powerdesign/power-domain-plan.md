@@ -21,7 +21,9 @@
 | PS MIO I/O | VCCO_PSIO | TPS6508640 输出或独立负载点 | 由 MIO 外设电平决定 |
 | PL DDR4 | VCCO、VDDQ、VPP、VTT、VREF | DDR_1V2 + 独立 TPS51200 + 2.5 V VPP 电源 | VDD/VDDQ = 1.2 V，VPP = 2.5 V，PL_DDRVTT/PL_VTTREF = 0.6 V nominal |
 | PS DDR4 | VCCO_PSDDR、VDDQ、VPP、VTT、VREF | TPS6508640 DDR 电源组或独立负载点 | VCCO_PSDDR = 1.2 V，颗粒 VDD/VDDQ = 1.2 V，VPP = 2.5 V，PS DDR VTT/VREF 单独核算 |
-| MGT/系统监测 | VMGTAVCC、VMGTAVTT、VMGTVCCAUX、VCCADC、VREFP | TPS6508640 或独立低噪声电源 | 0.9 V / 1.2 V / 1.8 V / 1.8 V / 1.25 V，按使用资源配置 |
+| PL MGT | VMGTAVCC、VMGTAVTT、VMGTVCCAUX、VMGTAVTTRCAL | 12 V→约 1.26 V Buck + 两路低噪声后级 + 1.8 V 过滤支路 | 0.9 V / 1.2 V / 1.8 V / 1.2 V，首版按 0.9 V/4 A、1.2 V/4 A 级能力预留，最终由 Vivado/XPE 校核 |
+| 系统监测 | VCCADC、VREFP | 1.8 V 低噪声电源 + 1.25 V 精密参考 | 不能在 Power Tree 中省略，按 System Monitor 使用情况确认 |
+| PCIe / 光模块供电 | 3V3_OPT、模块管理电源 | TPS6508640 3.3 V 输出或独立 12 V→3.3 V Buck，再接 eFuse/负载开关 | SFP/QSFP 类模块通常需要 3.3 V，热插拔限流和 PG 按模块数据手册确认 |
 
 ## 已锁定的设计输入
 
@@ -56,7 +58,11 @@
    ├─ PS DDR VPP：2.5 V
    ├─ PL DDR VPP：2.5 V
    ├─ PS DDR VTT/VREF：独立 DDR 终端电源组
-   └─ PL DDR VTT/VREF：TPS51200，0.6 V nominal
+   ├─ PL DDR VTT/VREF：TPS51200，0.6 V nominal
+   ├─ MGTAVCC：0.9 V，必要时采用独立降压 + 低噪声 LDO
+   ├─ MGTAVTT：1.2 V，必要时采用独立低噪声 LDO
+   ├─ MGTAVCCAUX：1.8 V，独立过滤
+   └─ VCCADC / VREFP：1.8 V / 1.25 V，按 System Monitor 配置
 ```
 
 ## 规划原则
@@ -65,7 +71,10 @@
 - 每个 XCZU15EG 电源域必须有唯一的供电来源、明确的 PG/故障来源和可测量测试点。
 - I/O 电源按 bank 分配。不同电压的 bank 不能共用同一条 VCCO。
 - DDR4 不能只看 VCCO_DDR。MT40A1G16TB-062E:F 的 VDD/VDDQ 为 1.2 V，VPP 为 2.5 V。VTT 和 VREF 需要按 DDR4 规范及 AMD PS/PL DDR 拓扑实现，VTT/VREF nominal 为 0.6 V，终端电流和控制器选型单独核算。
-- 低噪声模拟/PLL 电源需要核对滤波和布局要求，不能仅凭额定电流合并到普通数字电源。
+- 低噪声模拟/PLL/MGT 电源需要核对滤波和布局要求，不能仅凭额定电流合并到普通数字电源。PCIe 和光口启用后，MGT 电源应预留低噪声后级位置，但不预先固定 TPS74901。
+- TPS74901 是 3 A source-only 低噪声 LDO，可由 TPS7N49、TPS7A84A 或小电流场景的 TPS7A91/TLV759P 参与成本和性能比较。
+- TPS51200 用于 DDR4 VTT/VTTREF 终端。TPS74901、TPS7N49 和普通 LDO 都不能替代 DDR VTT 的 source/sink 终端功能。
+- TPS6508640 的高电流 Buck 控制器需要外部上下 MOSFET。参考网表中的 Q1/Q2/Q3 为 `CSD87381P`，这些 MOSFET 属于 PMIC Buck 功率级，不能省略后直接让 TPS6508640 工作。
 - TPS546D24A 的 PMBus 与 TPS6508640 的 I²C 分开规划地址、上拉和调试接口。
 
 ## 执行顺序
@@ -79,6 +88,8 @@ XCZU15EG `-1`、12 V 输入和 MT40A1G16TB-062E:F DDR4 已经锁定。现在只�
 ### 阶段 2：并行完成 VCCINT 两颗 TPS546D24A 的初版设计
 
 输入已经按 12 V 确定，可以立即使用 SLURB01、SLUC686 和两相瞬态模型完成开关频率、电感、输出电容、补偿、软启动、OCP、PMBus 和 stack 连接的初版设计。负载未知时采用 50–60 A 连续设计点，并用负载阶跃场景覆盖启动和动态裕量。
+
+具体任务、输出物和评审门槛见 [VCCINT 设计计划](vccint-design-plan.md)。第一轮输入边界见 [VCCINT 第一轮设计输入冻结表](vccint-design-inputs.md)。
 
 ### 阶段 3：根据已确定的电源域配置 TPS6508640
 
