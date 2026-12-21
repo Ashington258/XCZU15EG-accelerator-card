@@ -1,0 +1,814 @@
+{
+ "updated": "2026-12-20 23:26:27",
+ "complete": true,
+ "rows": [
+  {
+   "name": "tps546d24a-p1-8",
+   "source": "tps546d24a.pdf",
+   "start": 1,
+   "end": 8,
+   "pages": 8,
+   "chars": 33769,
+   "images": 13,
+   "headings": [
+    "TPS546D24A 2.95-V to 16-V, 40-A, Up to 4× Stackable, PMBus® Buck Converter",
+    "1 Features",
+    "2 Applications",
+    "3 Description"
+   ]
+  },
+  {
+   "name": "tps546d24a-p9-15",
+   "source": "tps546d24a.pdf",
+   "start": 9,
+   "end": 15,
+   "pages": 7,
+   "chars": 37580,
+   "images": 41,
+   "headings": [
+    "6.6 Typical Characteristics"
+   ]
+  },
+  {
+   "name": "tps546d24a-p19-28",
+   "source": "tps546d24a.pdf",
+   "start": 19,
+   "end": 28,
+   "pages": 10,
+   "chars": 21742,
+   "images": 16,
+   "headings": [
+    "7 Detailed Description",
+    "7.1 Overview",
+    "7.2 Functional Block Diagram",
+    "7.3 Feature Description"
+   ]
+  },
+  {
+   "name": "tps546d24a-p149-168",
+   "source": "tps546d24a.pdf",
+   "start": 149,
+   "end": 168,
+   "pages": 20,
+   "chars": 60692,
+   "images": 52,
+   "headings": [
+    "8 Application and Implementation",
+    "Note",
+    "8.1 Application Information",
+    "8.2 Typical Application"
+   ]
+  },
+  {
+   "name": "tps546d24a-p29-38",
+   "source": "tps546d24a.pdf",
+   "start": 29,
+   "end": 38,
+   "pages": 10,
+   "chars": 50391,
+   "images": 10,
+   "headings": [
+    "7.3.10 Power Good (PGOOD)",
+    "7.3.11 Set Switching Frequency",
+    "7.3.12 Frequency Synchronization",
+    "7.3.13 Loop Slave Detection"
+   ]
+  },
+  {
+   "name": "tps546d24a-p39-47",
+   "source": "tps546d24a.pdf",
+   "start": 39,
+   "end": 47,
+   "pages": 9,
+   "chars": 49767,
+   "images": 16,
+   "headings": [
+    "Note",
+    "7.5.2.1 Programming MSEL1",
+    "7.5.2.2 Programming MSEL2",
+    "7.5.2.3 Programming VSEL"
+   ]
+  },
+  {
+   "name": "tps546d24a-p48-56",
+   "source": "tps546d24a.pdf",
+   "start": 48,
+   "end": 56,
+   "pages": 9,
+   "chars": 23043,
+   "images": 21,
+   "headings": [
+    "7.6.2 (01h) OPERATION",
+    "7.6.3 (02h) ON\\_OFF\\_CONFIG",
+    "7.6.4 (03h) CLEAR\\_FAULTS",
+    "7.6.5 (04h) PHASE"
+   ]
+  },
+  {
+   "name": "tps546d24a-p57-64",
+   "source": "tps546d24a.pdf",
+   "start": 57,
+   "end": 64,
+   "pages": 8,
+   "chars": 22312,
+   "images": 22,
+   "headings": [
+    "7.6.10 (1Bh) SMBALERT\\_MASK",
+    "7.6.11 (1Bh) SMBALERT\\_MASK\\_VOUT",
+    "SMBALERT\\_MASK bits for the STATUS\\_VOUT command",
+    "7.6.12 (1Bh) SMBALERT\\_MASK\\_IOUT"
+   ]
+  },
+  {
+   "name": "tps546d24a-p65-73",
+   "source": "tps546d24a.pdf",
+   "start": 65,
+   "end": 73,
+   "pages": 9,
+   "chars": 24625,
+   "images": 22,
+   "headings": [
+    "7.6.18 (20h) VOUT\\_MODE",
+    "Changing VOUT\\_MODE",
+    "7.6.19 (21h) VOUT\\_COMMAND",
+    "BOOT Voltage Behavior"
+   ]
+  },
+  {
+   "name": "tps546d24a-p74-82",
+   "source": "tps546d24a.pdf",
+   "start": 74,
+   "end": 82,
+   "pages": 9,
+   "chars": 32023,
+   "images": 27,
+   "headings": [
+    "7.6.25 (29h) VOUT\\_SCALE\\_LOOP",
+    "Data Validity",
+    "7.6.26 (2Bh) VOUT\\_MIN",
+    "7.6.27 (33h) FREQUENCY\\_SWITCH"
+   ]
+  },
+  {
+   "name": "tps546d24a-p127-135",
+   "source": "tps546d24a.pdf",
+   "start": 127,
+   "end": 135,
+   "pages": 9,
+   "chars": 41715,
+   "images": 19,
+   "headings": [
+    "7.6.74 (B1h) USER\\_DATA\\_01 (COMPENSATION\\_CONFIG)",
+    "7.6.75 (B5h) USER\\_DATA\\_05 (POWER\\_STAGE\\_CONFIG)",
+    "7.6.76 (D0h) MFR\\_SPECIFIC\\_00 (TELEMETRY\\_CONFIG)",
+    "7.6.77 (DAh) MFR\\_SPECIFIC\\_10 (READ\\_ALL)"
+   ]
+  },
+  {
+   "name": "tps546d24a-p136-143",
+   "source": "tps546d24a.pdf",
+   "start": 136,
+   "end": 143,
+   "pages": 8,
+   "chars": 26648,
+   "images": 22,
+   "headings": [
+    "7.6.79 (DCh) MFR\\_SPECIFIC\\_12 (STATUS\\_PHASE)",
+    "7.6.81 (ECh) MFR\\_SPECIFIC\\_28 (STACK\\_CONFIG)",
+    "7.6.82 (EDh) MFR\\_SPECIFIC\\_29 (MISC\\_OPTIONS)",
+    "7.6.83 (EEh) MFR\\_SPECIFIC\\_30 (PIN\\_DETECT\\_OVERRIDE)"
+   ]
+  },
+  {
+   "name": "tps546d24a-p83-92",
+   "source": "tps546d24a.pdf",
+   "start": 83,
+   "end": 92,
+   "pages": 10,
+   "chars": 33958,
+   "images": 27,
+   "headings": [
+    "7.6.33 (40h) VOUT\\_OV\\_FAULT\\_LIMIT",
+    "Hardware Support and Value Mapping",
+    "7.6.34 (41h) VOUT\\_OV\\_FAULT\\_RESPONSE",
+    "7.6.35 (42h) VOUT\\_OV\\_WARN\\_LIMIT"
+   ]
+  },
+  {
+   "name": "tps546d24a-p93-99",
+   "source": "tps546d24a.pdf",
+   "start": 93,
+   "end": 99,
+   "pages": 7,
+   "chars": 22498,
+   "images": 18,
+   "headings": [
+    "Command Resolution and NVM Store/Restore Behavior",
+    "7.6.43 (50h) OT\\_FAULT\\_RESPONSE",
+    "7.6.44 (51h) OT\\_WARN\\_LIMIT",
+    "7.6.46 (56h) VIN\\_OV\\_FAULT\\_RESPONSE"
+   ]
+  },
+  {
+   "name": "tps546d24a-p100-105",
+   "source": "tps546d24a.pdf",
+   "start": 100,
+   "end": 105,
+   "pages": 6,
+   "chars": 20519,
+   "images": 18,
+   "headings": [
+    "7.6.48 (60h) TON\\_DELAY",
+    "7.6.50 (62h) TON\\_MAX\\_FAULT\\_LIMIT",
+    "7.6.52 (64h) TOFF\\_DELAY"
+   ]
+  },
+  {
+   "name": "tps546d24a-p16-18",
+   "source": "tps546d24a.pdf",
+   "start": 16,
+   "end": 18,
+   "pages": 3,
+   "chars": 2342,
+   "images": 17,
+   "headings": []
+  },
+  {
+   "name": "tps546d24a-p106-115",
+   "source": "tps546d24a.pdf",
+   "start": 106,
+   "end": 115,
+   "pages": 10,
+   "chars": 33857,
+   "images": 27,
+   "headings": [
+    "7.6.54 (78h) STATUS\\_BYTE",
+    "7.6.55 (79h) STATUS\\_WORD",
+    "7.6.56 (7Ah) STATUS\\_VOUT",
+    "7.6.57 (7Bh) STATUS\\_IOUT"
+   ]
+  },
+  {
+   "name": "tps546d24a-p116-126",
+   "source": "tps546d24a.pdf",
+   "start": 116,
+   "end": 126,
+   "pages": 11,
+   "chars": 32293,
+   "images": 33,
+   "headings": [
+    "7.6.63 (88h) READ\\_VIN",
+    "PHASE Behavior",
+    "7.6.65 (8Ch) READ\\_IOUT",
+    "7.6.67 (98h) PMBUS\\_REVISION"
+   ]
+  },
+  {
+   "name": "tps546d24a-p144-148",
+   "source": "tps546d24a.pdf",
+   "start": 144,
+   "end": 148,
+   "pages": 5,
+   "chars": 15269,
+   "images": 11,
+   "headings": [
+    "7.6.86 (F1h) MFR\\_SPECIFIC\\_33 (SIMULATE\\_FAULT)",
+    "7.6.87 (FCh) MFR\\_SPECIFIC\\_44 (FUSION\\_ID0)",
+    "7.6.88 (FDh) MFR\\_SPECIFIC\\_45 (FUSION\\_ID1)"
+   ]
+  },
+  {
+   "name": "tps546d24a-p169-179",
+   "source": "tps546d24a.pdf",
+   "start": 169,
+   "end": 179,
+   "pages": 11,
+   "chars": 12809,
+   "images": 13,
+   "headings": [
+    "11 Device and Documentation Support",
+    "11.1 Device Support",
+    "11.1.1 Third-Party Products Disclaimer",
+    "11.1.2 Development Support"
+   ]
+  },
+  {
+   "name": "ds925-p1-10",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 1,
+   "end": 10,
+   "pages": 10,
+   "chars": 60204,
+   "images": 14,
+   "headings": [
+    "Zynq UltraScale+ MPSoC Data Sheet: DC and AC Switching Characteristics",
+    "Summary",
+    "DC Characteristics",
+    "Absolute Maximum Ratings"
+   ]
+  },
+  {
+   "name": "ds925-p11-20",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 11,
+   "end": 20,
+   "pages": 10,
+   "chars": 81643,
+   "images": 16,
+   "headings": [
+    "Quiescent Supply Current",
+    "Power Supply Sequencing",
+    "PS Power-On/Off Power Supply Sequencing",
+    "PL Power-On/Off Power Supply Sequencing"
+   ]
+  },
+  {
+   "name": "ds925-p21-30",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 21,
+   "end": 30,
+   "pages": 10,
+   "chars": 73227,
+   "images": 20,
+   "headings": [
+    "LVDS DC Specifications (LVDS\\_25)",
+    "LVDS DC Specifications (LVDS)",
+    "AC Switching Characteristics",
+    "Testing of AC Switching Characteristics"
+   ]
+  },
+  {
+   "name": "ds925-p31-40",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 31,
+   "end": 40,
+   "pages": 10,
+   "chars": 58966,
+   "images": 23,
+   "headings": [
+    "PS Configuration",
+    "PS Interface Specifications",
+    "PS Quad-SPI Controller Interface",
+    "PS USB Interface"
+   ]
+  },
+  {
+   "name": "ds925-p41-50",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 41,
+   "end": 50,
+   "pages": 10,
+   "chars": 68758,
+   "images": 21,
+   "headings": [
+    "PS-GTR Transceiver",
+    "PS System Monitor Specifications",
+    "Programmable Logic (PL) Performance Characteristics",
+    "Programmable Logic (PL) Switching Characteristics"
+   ]
+  },
+  {
+   "name": "ds925-p51-60",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 51,
+   "end": 60,
+   "pages": 10,
+   "chars": 171000,
+   "images": 14,
+   "headings": [
+    "IOB High Performance (HP) Switching Characteristics",
+    "IOB 3-state Output Switching Characteristics",
+    "Input Delay Measurement Methodology",
+    "Output Delay Measurement Methodology"
+   ]
+  },
+  {
+   "name": "ds925-p61-70",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 61,
+   "end": 70,
+   "pages": 10,
+   "chars": 60045,
+   "images": 14,
+   "headings": [
+    "Block RAM and FIFO Switching Characteristics",
+    "UltraRAM Switching Characteristics",
+    "Input/Output Delay Switching Characteristics",
+    "DSP48 Slice Switching Characteristics"
+   ]
+  },
+  {
+   "name": "ds925-p71-80",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 71,
+   "end": 80,
+   "pages": 10,
+   "chars": 73027,
+   "images": 23,
+   "headings": [
+    "Package Parameter Guidelines",
+    "GTH Transceiver Specifications",
+    "GTH Transceiver DC Input and Output Levels",
+    "GTH Transceiver Switching Characteristics"
+   ]
+  },
+  {
+   "name": "ds925-p81-90",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 81,
+   "end": 90,
+   "pages": 10,
+   "chars": 75390,
+   "images": 19,
+   "headings": [
+    "GTH Transceiver Electrical Compliance",
+    "GTY Transceiver Specifications",
+    "GTY Transceiver DC Input and Output Levels",
+    "GTY Transceiver Switching Characteristics"
+   ]
+  },
+  {
+   "name": "ds925-p91-100",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 91,
+   "end": 100,
+   "pages": 10,
+   "chars": 55671,
+   "images": 18,
+   "headings": [
+    "GTY Transceiver Electrical Compliance",
+    "Integrated Interface Block for Interlaken",
+    "Integrated Interface Block for 100G Ethernet MAC and PCS",
+    "Integrated Interface Block for PCI Express Designs"
+   ]
+  },
+  {
+   "name": "ds925-p101-102",
+   "source": "ds925-zynq-ultrascale-plus-addc.pdf",
+   "start": 101,
+   "end": 102,
+   "pages": 2,
+   "chars": 7878,
+   "images": 1,
+   "headings": [
+    "Please Read: Important Legal Notices",
+    "AUTOMOTIVE APPLICATIONS DISCLAIMER"
+   ]
+  },
+  {
+   "name": "tps650864-p1-10",
+   "source": "tps650864.pdf",
+   "start": 1,
+   "end": 10,
+   "pages": 10,
+   "chars": 35987,
+   "images": 12,
+   "headings": [
+    "TPS650864 Configurable Multirail PMU for Xilinx® MPSoCs and FPGAs",
+    "1 Features",
+    "2 Applications",
+    "3 Description"
+   ]
+  },
+  {
+   "name": "tps650864-p11-20",
+   "source": "tps650864.pdf",
+   "start": 11,
+   "end": 20,
+   "pages": 10,
+   "chars": 52317,
+   "images": 23,
+   "headings": [
+    "6.6 Electrical Characteristics: Reference and Monitoring System",
+    "6.6 Electrical Characteristics: Reference and Monitoring System (continued)",
+    "6.7 Electrical Characteristics: Buck Controllers",
+    "6.7 Electrical Characteristics: Buck Controllers (continued)"
+   ]
+  },
+  {
+   "name": "tps650864-p21-30",
+   "source": "tps650864.pdf",
+   "start": 21,
+   "end": 30,
+   "pages": 10,
+   "chars": 14581,
+   "images": 13,
+   "headings": [
+    "7 Detailed Description",
+    "7.1 Overview",
+    "7.2 Functional Block Diagram",
+    "7.3 TPS6508640 Design and Settings"
+   ]
+  },
+  {
+   "name": "tps650864-p31-40",
+   "source": "tps650864.pdf",
+   "start": 31,
+   "end": 40,
+   "pages": 10,
+   "chars": 16978,
+   "images": 18,
+   "headings": [
+    "7.4.1 TPS65086401 OTP Summary",
+    "7.5 TPS6508641 Design and Settings",
+    "Figure 7-10. TPS6508641 Full Power Domain Flexibility Power Map Example",
+    "7.5.1 TPS6508641 OTP Summary"
+   ]
+  },
+  {
+   "name": "tps650864-p41-50",
+   "source": "tps650864.pdf",
+   "start": 41,
+   "end": 50,
+   "pages": 10,
+   "chars": 39576,
+   "images": 18,
+   "headings": [
+    "7.6.1 TPS65086470 OTP Summary",
+    "7.7 SMPS Voltage Regulators",
+    "7.7.1 Controller Overview",
+    "7.7.2 Converter Overview"
+   ]
+  },
+  {
+   "name": "tps650864-p51-60",
+   "source": "tps650864.pdf",
+   "start": 51,
+   "end": 60,
+   "pages": 10,
+   "chars": 17069,
+   "images": 13,
+   "headings": [
+    "7.8 LDOs and Load Switches",
+    "7.8.1 VTT LDO",
+    "7.8.2 LDOA1–LDOA3",
+    "7.8.3 Load Switches"
+   ]
+  },
+  {
+   "name": "tps650864-p61-70",
+   "source": "tps650864.pdf",
+   "start": 61,
+   "end": 70,
+   "pages": 10,
+   "chars": 58357,
+   "images": 36,
+   "headings": [
+    "7.13 Register Maps",
+    "7.13.1 Register Map Summary",
+    "7.13.4 IRQ: PMIC Interrupt Register (offset = 02h) [reset = 0000 0000]",
+    "7.13.6 PMICSTAT: PMIC Status Register (offset = 04h) [reset = 0000 0000]"
+   ]
+  },
+  {
+   "name": "tps650864-p71-80",
+   "source": "tps650864.pdf",
+   "start": 71,
+   "end": 80,
+   "pages": 10,
+   "chars": 43784,
+   "images": 29,
+   "headings": [
+    "7.13.18 DISCHCTRL1: 1st Discharge Control Register (offset = 40h) [reset = X]",
+    "7.13.19 DISCHCTRL2: 2nd Discharge Control Register (offset = 41h) [reset = X]",
+    "7.13.20 DISCHCTRL3: 3rd Discharge Control Register (offset = 42h) [reset = X]",
+    "7.13.21 PG\\_DELAY1: 1st Power Good Delay Register (offset = 43h) [reset = X]"
+   ]
+  },
+  {
+   "name": "tps650864-p81-90",
+   "source": "tps650864.pdf",
+   "start": 81,
+   "end": 90,
+   "pages": 10,
+   "chars": 45376,
+   "images": 21,
+   "headings": [
+    "7.13.32 LDOA3VID: LDOA3 VID Register (offset = 9Bh) [reset = X]",
+    "7.13.33 BUCK123CTRL: BUCK1-3 Control Register (offset = 9Ch) [reset = X]",
+    "7.13.34 PG\\_DELAY2: 2nd Power Good Delay Register (offset = 9Dh) [reset = X]",
+    "7.13.35 SWVTT\\_DIS: SWVTT Disable Register (offset = 9Fh) [reset = X]"
+   ]
+  },
+  {
+   "name": "tps650864-p91-100",
+   "source": "tps650864.pdf",
+   "start": 91,
+   "end": 100,
+   "pages": 10,
+   "chars": 47983,
+   "images": 22,
+   "headings": [
+    "7.13.42 GPO4PG\\_CTRL1: 1st GPO4 PG Control Register (offset = A6h) [reset = X]",
+    "7.13.43 GPO4PG\\_CTRL2: 2nd GPO4 PG Control Register (offset = A7h) [reset = X]",
+    "7.13.44 GPO2PG\\_CTRL1: 1st GPO2 PG Control Register (offset = A8h) [reset = X]",
+    "7.13.45 GPO2PG\\_CTRL2: 2nd GPO2 PG Control Register (offset = A9h) [reset = X]"
+   ]
+  },
+  {
+   "name": "tps650864-p101-110",
+   "source": "tps650864.pdf",
+   "start": 101,
+   "end": 110,
+   "pages": 10,
+   "chars": 28094,
+   "images": 18,
+   "headings": [
+    "8 Applications, Implementation, and Layout",
+    "Note",
+    "8.1 Application Information",
+    "8.2 Typical Application"
+   ]
+  },
+  {
+   "name": "tps650864-p111-120",
+   "source": "tps650864.pdf",
+   "start": 111,
+   "end": 120,
+   "pages": 10,
+   "chars": 22845,
+   "images": 8,
+   "headings": [
+    "8.2.2.1.3 Selecting the FETs",
+    "8.2.2.1.4 Bootstrap Capacitor",
+    "8.2.2.1.5 Setting the Current Limit",
+    "8.2.2.1.6 Selecting the Input Capacitors"
+   ]
+  },
+  {
+   "name": "tps650864-p121-129",
+   "source": "tps650864.pdf",
+   "start": 121,
+   "end": 129,
+   "pages": 9,
+   "chars": 22176,
+   "images": 12,
+   "headings": [
+    "PACKAGING INFORMATION"
+   ]
+  },
+  {
+   "name": "mlk-cm05-core-manual-p1-14",
+   "source": "MLK-CM04-CM05-9EG-15EG-1156核心模块硬件使用手册-20220621.pdf",
+   "start": 1,
+   "end": 14,
+   "pages": 14,
+   "chars": 21864,
+   "images": 23,
+   "headings": [
+    "MLK-CM04-CM05-9EG-15EG-1156 核心模块硬件使用手册此文档汇总9EG/15EG DDRMAX及IOMAX",
+    "注：目前仅15EG有-1速度等级芯片可选",
+    "微信扫码注册米联客技术论坛 www.uisrc.com免费享受更多资源",
+    "目录"
+   ]
+  },
+  {
+   "name": "mlk-cm05-core-manual-p15-28",
+   "source": "MLK-CM04-CM05-9EG-15EG-1156核心模块硬件使用手册-20220621.pdf",
+   "start": 15,
+   "end": 28,
+   "pages": 14,
+   "chars": 31770,
+   "images": 36,
+   "headings": [
+    "4:EMMC",
+    "5:系统时钟",
+    "6:上电复位",
+    "7:电源管理"
+   ]
+  },
+  {
+   "name": "mlk-cm05-core-manual-p29-41",
+   "source": "MLK-CM04-CM05-9EG-15EG-1156核心模块硬件使用手册-20220621.pdf",
+   "start": 29,
+   "end": 41,
+   "pages": 13,
+   "chars": 26804,
+   "images": 11,
+   "headings": [
+    "注：J4 连接器中的 BANK66 仅 IOMAX 版本有引出；",
+    "14:等长描述",
+    "DDRMAX版本",
+    "PL 部分"
+   ]
+  },
+  {
+   "name": "mlk-f25-baseboard-manual-p1-15",
+   "source": "MLK-F25-CM05-9EG-15EG-1156开发板硬件使用手册-20230215.pdf",
+   "start": 1,
+   "end": 15,
+   "pages": 15,
+   "chars": 20696,
+   "images": 19,
+   "headings": [
+    "MLK-F25-CM05-9EG-15EG 开发板硬件使用手册此开发板兼容9EG/15EG IOMAX(09B/15B)",
+    "微信扫码注册米联客技术论坛 www.uisrc.com免费享受更多资源",
+    "目录",
+    "用户须知—使用必看"
+   ]
+  },
+  {
+   "name": "mlk-f25-baseboard-manual-p16-30",
+   "source": "MLK-F25-CM05-9EG-15EG-1156开发板硬件使用手册-20230215.pdf",
+   "start": 16,
+   "end": 30,
+   "pages": 15,
+   "chars": 6483,
+   "images": 43,
+   "headings": [
+    "5:SD 卡",
+    "6:系统时钟",
+    "7:上电复位",
+    "8:模式开关"
+   ]
+  },
+  {
+   "name": "mlk-f25-baseboard-manual-p31-45",
+   "source": "MLK-F25-CM05-9EG-15EG-1156开发板硬件使用手册-20230215.pdf",
+   "start": 31,
+   "end": 45,
+   "pages": 15,
+   "chars": 12592,
+   "images": 55,
+   "headings": [
+    "17: RS485",
+    "18: HDMI IN 1080P",
+    "19:HDMI 4K",
+    "20:FEP"
+   ]
+  },
+  {
+   "name": "mlk-cm05-adj-voltage-note",
+   "source": "MLK_CM05-ADJ改电压说明-20231211.pdf",
+   "start": 1,
+   "end": 4,
+   "pages": 4,
+   "chars": 1294,
+   "images": 2,
+   "headings": [
+    "此文档说明适用于 9EG/15EG IOMAX 核心板"
+   ]
+  },
+  {
+   "name": "ug583-ch1-p16-26",
+   "source": "ug583-ultrascale-pcb-design.pdf",
+   "start": 16,
+   "end": 26,
+   "pages": 11,
+   "chars": 68597,
+   "images": 16,
+   "headings": [
+    "Power Distribution System in UltraScale Devices",
+    "Introduction to UltraScale Architecture",
+    "Introduction",
+    "PCB Decoupling Capacitors"
+   ]
+  },
+  {
+   "name": "ug583-ch1-p27-37",
+   "source": "ug583-ultrascale-pcb-design.pdf",
+   "start": 27,
+   "end": 37,
+   "pages": 11,
+   "chars": 44382,
+   "images": 13,
+   "headings": [
+    "Notes:",
+    "VCC\\_PSDDR\\_PLL Supply",
+    "Video Codec Unit (MPSoC EV Devices Only)",
+    "VCCINT\\_VCU Decoupling Capacitors"
+   ]
+  },
+  {
+   "name": "ug583-ch1-p38-48",
+   "source": "ug583-ultrascale-pcb-design.pdf",
+   "start": 38,
+   "end": 48,
+   "pages": 11,
+   "chars": 24788,
+   "images": 16,
+   "headings": [
+    "Always On: Optimized for Power and/or Efficiency (-1L and -2L Devices)",
+    "Always On: Optimized for PL Performance (-3 Devices)",
+    "Notes:",
+    "Full Power Management Flexibility (All Speed Grades/Devices)"
+   ]
+  },
+  {
+   "name": "ug583-ch4-ps-interface-p178-189",
+   "source": "ug583-ultrascale-pcb-design.pdf",
+   "start": 178,
+   "end": 189,
+   "pages": 12,
+   "chars": 17864,
+   "images": 11,
+   "headings": [
+    "PCB Guidelines for the PS Interface in the Zynq UltraScale+ MPSoC",
+    "Boot Mode",
+    "CAN",
+    "DisplayPort"
+   ]
+  }
+ ],
+ "missing": []
+}
