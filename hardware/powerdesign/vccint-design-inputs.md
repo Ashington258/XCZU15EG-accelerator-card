@@ -15,7 +15,7 @@
 | 转换器 PVIN 能力 | 2.95–16 V | target | TPS546D24A 数据手册 | device limit |
 | 总连续设计点 | 50 A、60 A | assumed/target | 当前加速卡功耗预算 | preliminary |
 | 每相连续电流 | 25 A、30 A | calculated | $I_{phase}=I_{OUT}/2$ | ideal sharing |
-| 开关频率 | 375 kHz | assumed | 第一轮设计点 | simulation baseline |
+| 开关频率 | 550 kHz | target | 用户确认（2026-12-21），MSEL1 引脚可配置，免 PMBus 频率配置 | simulation baseline |
 | 每相电感 | 0.27 µH nominal | assumed | TI 计算器初算 | simulation baseline |
 | 采样 | 负载端差分远端采样 | target | 系统设计约束 | schematic requirement |
 | 管理接口 | PMBus enabled | target | 系统设计约束 | address/config TBD |
@@ -60,7 +60,7 @@ XCZU15EG 数据手册不给出本板 VCCINT 的固定负载阶跃波形。50–6
 
 ## 5. 输出电容和补偿输入
 
-TI 计算器的 375 kHz、两相、0.85 V 初算表明，输出电容受负载阶跃和控制环带宽共同决定。按工作簿公式，在总阶跃 10 A、允许偏差 20 mV 时，控制环相关的有效电容下限约为 1.06 mF。30 A、20 mV 的压力阶跃对应的计算值约为 3.18 mF。
+TI 计算器的 550 kHz、两相、0.85 V 初算表明，输出电容受负载阶跃和控制环带宽共同决定。按工作簿公式，在总阶跃 10 A、允许偏差 20 mV 时，控制环相关的有效电容下限约为 0.72 mF。30 A、20 mV 的压力阶跃对应的计算值约为 2.17 mF。
 
 ### 采用的第一轮候选
 
@@ -77,7 +77,7 @@ TI 计算器的 375 kHz、两相、0.85 V 初算表明，输出电容受负载�
 2. `Vout = 0.85 V`。
 3. `Iout = 50 A` 和 `60 A`。
 4. `# of phases = 2`。
-5. `FREQUENCY_SWITCH = 375 kHz`。
+5. `FREQUENCY_SWITCH = 550 kHz`（MSEL1 引脚可配置；PMBus 可再改写）。
 6. `Lout = 0.27 µH` per phase，并使用 DC-bias 后有效电感。
 7. 输入 COUT-A 和 COUT-B 的有效容量、ESR、数量和最大标称容量。
 8. 输入 LT-001、LT-003、LT-004 的阶跃幅度和允许偏差。
@@ -86,18 +86,18 @@ TI 计算器的 375 kHz、两相、0.85 V 初算表明，输出电容受负载�
 
 ## 6. 电感、电流和均流边界
 
-以 375 kHz、0.27 µH、0.85 V、12 V 为例，理想均流计算如下：
+以 550 kHz、0.27 µH、0.85 V、12 V 为例，理想均流计算如下：
 
 | 总电流 | 每相平均 | 每相纹波 | 纹波比例 | 每相峰值 | 每相 RMS |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 50 A | 25.00 A | 7.80 A p-p | 31.2% | 28.90 A | 25.10 A |
-| 60 A | 30.00 A | 7.80 A p-p | 26.0% | 33.90 A | 30.08 A |
+| 50 A | 25.00 A | 5.32 A p-p | 21.3% | 27.66 A | 25.05 A |
+| 60 A | 30.00 A | 5.32 A p-p | 17.7% | 32.66 A | 30.04 A |
 
 实际电感选型至少需要满足：
 
 - DC-bias 后有效电感仍满足控制器计算范围。
 - 饱和电流高于峰值电流，并留出均流误差和瞬态裕量。
-- RMS 热额定值高于 30.08 A，并按环境温度降额。
+- RMS 热额定值高于 30.04 A，并按环境温度降额。
 - 两相电感 DCR、有效电感和热阻尽量匹配。
 
 均流仿真必须加入至少 ±10% 的电感参数和 DCR 不匹配扫描。±10% 是第一轮工程压力假设，最终应按选定料号数据表和采购公差替换。
@@ -114,17 +114,26 @@ TI 计算器的 375 kHz、两相、0.85 V 初算表明，输出电容受负载�
 - EN/UVLO 的共同连接。
 - SYNC、BCX_CLK、BCX_DAT 和 stack 控制网络。
 - VOSNS/GOSNS 的负载端差分采样。
-- 两颗器件的 PMBus 地址和单输出地址策略。
+- 两相 stack 共用主器件 PMBus 地址（0x24h），从机通过 `(04h) PHASE` 访问；不是两颗独立地址。
 - PMBus 默认启动值、NVM 写入顺序、故障清除和遥测校验。
 
 ## 8. 计算器回填文件
 
 - [TI sluc686a 回填结果与 CSV/JSON](calculator-results/vccint-calculator-results.md)
+- [VCCINT 外部电路与原理图设计包](vccint-schematic-design-package.md)
 - [COUT-A 50 A sluc686a](calculator-results/cout-a_50A_sluc686a.xlsx)
 - [COUT-A 60 A sluc686a](calculator-results/cout-a_60A_sluc686a.xlsx)
 - [COUT-B 50 A sluc686a](calculator-results/cout-b_50A_sluc686a.xlsx)
 - [COUT-B 60 A sluc686a](calculator-results/cout-b_60A_sluc686a.xlsx)
 - 对应的 `slurb01` 回填副本位于同一目录，文件名以 `_slurb01.xlsx` 结尾。
+
+### 8.1 2026-12-21 复核补充
+
+- TI 工作簿回填已重算并统一切换到 550 kHz：修正了 `slurb01` 输出纹波单位、补偿元件合法档位和 VSEL 浮点查表问题。
+- **550 kHz 可以通过 MSEL1 引脚配置**（数据手册 Table 7-8）：MSEL1 Rbot 26.1 kΩ 到 AGND、top open → 550 kHz / COMPENSATION_CONFIG #18（ILOOP 5、VLOOP 2）。系统没有主控时也能自主启动并稳压；PMBus 仍可用于遥测、改写和 NVM 固化。
+- 550 kHz 下 0.27 µH 的每相纹波从 375 kHz 的 7.80 A 降到 5.32 A p-p（60 A 时 17.7%），纹波比例和开关损耗同时改善；输入纹波（88 µF 有效）从 128.8 mV 降到 87.8 mV。
+- 550 kHz 下的计算器自定义补偿：COUT-A `COMPENSATION_CONFIG = 22 14 48 2C 84`，COUT-B `22 18 46 2C 84`；10 A 阶跃估算偏差：COUT-A 24.6 mV（2.89%）、COUT-B 20.2 mV（2.38%），较 375 kHz 明显改善，但仍需 PSpice/样机确认 ±20 mV 目标。
+- 375 kHz 不在引脚可配置频率表内（只能 PMBus），已作为历史/备选记录保留；外部电路参数、封装、引脚连接和 PSpice 参数映射见 [vccint-schematic-design-package.md](vccint-schematic-design-package.md)。
 
 ## 9. 当前冻结结论
 
@@ -132,7 +141,7 @@ TI 计算器的 375 kHz、两相、0.85 V 初算表明，输出电容受负载�
 
 - 12 V nominal、10.8/13.2 V corners。
 - 0.85 V output。
-- 375 kHz。
+- 550 kHz（MSEL1 引脚配置；PMBus 可改写）。
 - 0.27 µH per phase。
 - 50 A、60 A steady-state。
 - LT-001、LT-003、LT-004 load steps。

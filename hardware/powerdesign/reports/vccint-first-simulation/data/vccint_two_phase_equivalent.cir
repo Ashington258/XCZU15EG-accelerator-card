@@ -3,7 +3,7 @@
 * It is not a TPS546D24A behavioral or transistor-level model.
 .param VIN=12
 .param VOUT_TARGET=0.85
-.param FSW=375k
+.param FSW=550k
 .param TPER={1/FSW}
 .param DUTY={VOUT_TARGET/VIN}
 .param LPH=0.27u

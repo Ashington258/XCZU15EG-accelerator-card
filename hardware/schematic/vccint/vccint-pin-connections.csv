@@ -1,0 +1,83 @@
+﻿RefDes,Pin,PinName,Net,Component_or_Note
+U1,1,PGD/RST_B,VCCINT_PGOD,R_PGOD 10.0k to VDD5_U1; open-drain PG to system
+U1,2,PMB_DATA,PMBUS_DATA,4.7k pull-up to 3.3V; shared with U2
+U1,3,PMB_CLK,PMBUS_CLK,4.7k pull-up to 3.3V; shared with U2
+U1,4,BP1V5,BP1V5_U1,C_BP1V5 2.2uF to DRTN_U1
+U1,5,DRTN,DRTN_U1,C_BP1V5 return only; DO NOT connect to AGND or PGND
+U1,6,SMB_ALRT,SMB_ALERT,4.7k pull-up to 3.3V
+U1,7,BOOT,BOOT_U1,R_BOOT 0R + C_BOOT 0.1uF to SW_U1
+U1,8,SW,SW_U1,"tie pins 8-12; connect to L1, C_BOOT, snubber"
+U1,9,SW,SW_U1,tie pins 8-12
+U1,10,SW,SW_U1,tie pins 8-12
+U1,11,SW,SW_U1,tie pins 8-12
+U1,12,SW,SW_U1,tie pins 8-12
+U1,13,PGND,PGND,connect to thermal pad
+U1,14,PGND,PGND,connect to thermal pad
+U1,15,PGND,PGND,connect to thermal pad
+U1,16,PGND,PGND,connect to thermal pad
+U1,17,PGND,PGND,connect to thermal pad
+U1,18,PGND,PGND,connect to thermal pad
+U1,19,PGND,PGND,connect to thermal pad
+U1,20,PGND,PGND,connect to thermal pad
+U1,21,PVIN,PVIN_12V,per-phase 4x22uF + 2x10nF + 0.1uF bypass
+U1,22,PVIN,PVIN_12V,per-phase bypass
+U1,23,PVIN,PVIN_12V,per-phase bypass
+U1,24,PVIN,PVIN_12V,per-phase bypass
+U1,25,PVIN,PVIN_12V,per-phase bypass
+U1,26,AVIN,AVIN_U1,R_AVIN 10R from PVIN_12V; C_AVIN 1uF to AGND
+U1,27,EN/UVLO,VCCINT_EN,tie to U2 pin 27; optional C 0.1uF to AGND; optional UVLO divider
+U1,28,VDD5,VDD5_U1,C_VDD5 4.7uF to PGND
+U1,29,MSEL2,MSEL2_U1,"float (DNP): 3ms, 2-phase, OC 40/52A; reserve DNP pads"
+U1,30,VSEL,VSEL_U1,R_VSEL 17.8k 1% to AGND; top open
+U1,31,ADRSEL,ADRSEL_U1,"float (DNP): PMBus address 0x24h, SYNC auto-detect"
+U1,32,MSEL1,MSEL1_U1,R_MSEL1 26.1k 1% to AGND; top open (550kHz/config #18)
+U1,33,VOSNS,VCCINT_SENSE_P,R_VOSNS 49.9R to load VCCINT_SNS_P; C_SENSE 100pF to pin 34
+U1,34,GOSNS/SLAVE,VCCINT_SENSE_N,R_GOSNS 49.9R to load VCCINT_SNS_N; C_SENSE 100pF to pin 33
+U1,35,VSHARE,VSHARE,to U2 pin 35; C_VSHARE 33pF to AGND
+U1,36,NC,PGND,connect to thermal pad
+U1,37,AGND,AGND,connect to thermal pad; analog ground
+U1,38,SYNC,SYNC_STACK,to U2 pin 38; auto-detect via ADRSEL=float
+U1,39,BCX_CLK,BCX_CLK,to U2 pin 39
+U1,40,BCX_DAT,BCX_DAT,to U2 pin 40
+U1,41,Thermal pad,PGND,solder to PCB thermal pad; thermal via array
+U2,1,PGD/RST_B,PGND,tie to PGND per Table 7-5 (Figure 8-11 leaves open)
+U2,2,PMB_DATA,PMBUS_DATA,shared with U1 (Figure 8-11); optional tie PGND per Table 7-5
+U2,3,PMB_CLK,PMBUS_CLK,shared with U1
+U2,4,BP1V5,BP1V5_U2,C_BP1V5 2.2uF to DRTN_U2
+U2,5,DRTN,DRTN_U2,C_BP1V5 return only; DO NOT connect to AGND or PGND
+U2,6,SMB_ALRT,SMB_ALERT,shared with U1
+U2,7,BOOT,BOOT_U2,R_BOOT 0R + C_BOOT 0.1uF to SW_U2
+U2,8,SW,SW_U2,"tie pins 8-12; connect to L2, C_BOOT, snubber"
+U2,9,SW,SW_U2,tie pins 8-12
+U2,10,SW,SW_U2,tie pins 8-12
+U2,11,SW,SW_U2,tie pins 8-12
+U2,12,SW,SW_U2,tie pins 8-12
+U2,13,PGND,PGND,connect to thermal pad
+U2,14,PGND,PGND,connect to thermal pad
+U2,15,PGND,PGND,connect to thermal pad
+U2,16,PGND,PGND,connect to thermal pad
+U2,17,PGND,PGND,connect to thermal pad
+U2,18,PGND,PGND,connect to thermal pad
+U2,19,PGND,PGND,connect to thermal pad
+U2,20,PGND,PGND,connect to thermal pad
+U2,21,PVIN,PVIN_12V,per-phase 4x22uF + 2x10nF + 0.1uF bypass
+U2,22,PVIN,PVIN_12V,per-phase bypass
+U2,23,PVIN,PVIN_12V,per-phase bypass
+U2,24,PVIN,PVIN_12V,per-phase bypass
+U2,25,PVIN,PVIN_12V,per-phase bypass
+U2,26,AVIN,AVIN_U2,R_AVIN 10R from PVIN_12V; C_AVIN 1uF to AGND
+U2,27,EN/UVLO,VCCINT_EN,tie to U1 pin 27
+U2,28,VDD5,VDD5_U2,C_VDD5 4.7uF to PGND
+U2,29,MSEL2,MSEL2_U2,"R_MSEL2_U2 0R to AGND: Device 1, 2-phase, OC 40/52A"
+U2,30,VSEL,PGND,slave unused; tie PGND per Table 7-5 (Figure 8-11 open)
+U2,31,ADRSEL,PGND,slave unused; tie PGND per Table 7-5
+U2,32,MSEL1,PGND,slave unused; tie PGND per Table 7-5
+U2,33,VOSNS,NC,slave unused; optional <1k divider for monitor (<=0.75V)
+U2,34,GOSNS/SLAVE,GOSNS_SLAVE_U2,R 10.0k 1% to BP1V5_U2 (loop slave)
+U2,35,VSHARE,VSHARE,to U1 pin 35; C_VSHARE 33pF to AGND
+U2,36,NC,PGND,connect to thermal pad
+U2,37,AGND,AGND,connect to thermal pad
+U2,38,SYNC,SYNC_STACK,to U1 pin 38
+U2,39,BCX_CLK,BCX_CLK,to U1 pin 39
+U2,40,BCX_DAT,BCX_DAT,to U1 pin 40
+U2,41,Thermal pad,PGND,solder to PCB thermal pad; thermal via array

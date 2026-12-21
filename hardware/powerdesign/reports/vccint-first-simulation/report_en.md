@@ -5,15 +5,15 @@
 | Report type | simulation |
 | Status | preliminary, current operating point has not been solved in PSpice |
 | Object and version | XCZU15EG `-1` VCCINT, 2 × TPS546D24A stack |
-| Design point | 12 V to 0.85 V, 375 kHz, 0.27 µH per phase, 30 A typical, 50 A high-load, 60 A peak design point |
+| Design point | 12 V to 0.85 V, 550 kHz (MSEL1 pin-strap), 0.27 µH per phase, 30 A typical, 50 A high-load, 60 A peak design point |
 | Author / date | Engineering / 2026-12-20 |
-| Change record | v0.1 / 2026-12-20 / established the first calculated baseline, simulation inputs, and unverified items |
+| Change record | v0.1 / 2026-12-20 / established the first calculated baseline, simulation inputs, and unverified items; v0.2 / 2026-12-21 / baseline changed from 375 kHz to 550 kHz (pin-strap), calculated results and figures updated |
 
 > Language note: this English report and [report_zh.md](report_zh.md) use the same dataset, calculations, figures, and conclusion statuses. Figures are generated once and shared as English-labeled figures.
 
 ## Summary
 
-This report establishes the first simulation inputs and calculated baseline for the VCCINT two-phase stack. The design point is 12 V input, 0.85 V output, 375 kHz switching frequency, 0.27 µH per phase, and 50–60 A total output current. Under ideal current sharing, 60 A total output gives 30 A per phase, approximately 7.80 A p-p per-phase inductor ripple, 33.90 A peak inductor current, and 30.08 A RMS current.
+This report establishes the first simulation inputs and calculated baseline for the VCCINT two-phase stack. The design point is 12 V input, 0.85 V output, 550 kHz switching frequency (MSEL1 pin-strap, starts without a PMBus host), 0.27 µH per phase, and 50–60 A total output current. Under ideal current sharing, 60 A total output gives 30 A per phase, approximately 5.32 A p-p per-phase inductor ripple, 32.66 A peak inductor current, and 30.04 A RMS current.
 
 The TI TPS546D24A two-phase PSpice project and model files are present locally. The new Conda `spice` environment provides NGSpice, so a fixed-average-duty two-phase equivalent power-stage model has been run. This is not an IC-level TPS546D24A model, and its results are labeled **simulated, averaged equivalent model**. The TI PSpice `.DSN` is a binary schematic file that NGSpice cannot execute directly. Startup, IC control-loop, protection, and thermal results remain TBD. Current conclusion status is `partially verified`, `blocked`, or `not verified`.
 
@@ -21,8 +21,8 @@ The TI TPS546D24A two-phase PSpice project and model files are present locally. 
 
 | ID | Conclusion | Status |
 |---|---|---|
-| C-001 | At 60 A total output, the calculated ripple ratio for 375 kHz and 0.27 µH is approximately 26.0%, which is within the first-pass candidate range. | partially verified, calculated only |
-| C-002 | The calculated per-phase peak inductor current is approximately 33.90 A. Saturation current after DC bias and thermal performance still need to be checked for the selected part. | partially verified, calculated only |
+| C-001 | At 60 A total output, the calculated ripple ratio for 550 kHz and 0.27 µH is approximately 17.7% (21.3% at 50 A), within the first-pass candidate range and significantly lower than the former 375 kHz baseline (26.0%). | partially verified, calculated only |
+| C-002 | The calculated per-phase peak inductor current is approximately 32.66 A (27.66 A at 50 A). Saturation current after DC bias and thermal performance still need to be checked for the selected part. | partially verified, calculated only |
 | C-003 | After a 50 A to 60 A load step at 2.0 ms, the averaged equivalent model gives approximately 0.515–0.871 V in the 2.0–2.2 ms window, showing a large dynamic deviation for this fixed-duty model. | partially verified, simulated averaged equivalent model |
 | C-004 | The averaged model gives approximately 25 A per phase before the step and 30 A per phase after the step. Current sharing is identical in this ideal model. | partially verified, simulated averaged equivalent model |
 | C-005 | This report does not demonstrate that TPS546D24A IC-level startup, control-loop, protection, or thermal behavior meets its targets. | blocked, IC-level PSpice not executed |
@@ -34,7 +34,7 @@ The TI TPS546D24A two-phase PSpice project and model files are present locally. 
 |---|---|---:|---|---|
 | T-001 | Input voltage | 10.8 / 12.0 / 13.2 V simulation corners, normal server acceptance boundary provisionally 11.4–12.6 V | target / assumed | preliminary |
 | T-002 | Output voltage | 0.85 V nominal | target | open |
-| T-003 | Switching frequency | 375 kHz | target / assumed | open |
+| T-003 | Switching frequency | 550 kHz (MSEL1 pin-strap) | target | preliminary |
 | T-004 | Inductor per phase | 0.27 µH nominal | target / assumed | open |
 | T-005 | Output-current design points | 30 A typical, 50 A high-load, 60 A peak | target / assumed | preliminary |
 | T-006 | Load transient | 50→60 A / 1 µs nominal, 40→60 A / 1 µs stress, 30→60 A / 100 ns fast stress | target / assumed | preliminary |
@@ -51,7 +51,7 @@ The TI TPS546D24A two-phase PSpice project and model files are present locally. 
 | Input voltage | 10.8 / 12.0 / 13.2 V simulation corners | target / assumed | first-pass design-input table, platform specification pending |
 | Output voltage | 0.85 V | target | user-confirmed |
 | Topology | 2 × TPS546D24A stack | target | user-confirmed and TI material |
-| Switching frequency | 375 kHz | assumed | first simulation point |
+| Switching frequency | 550 kHz | target | user confirmation (2026-12-21), MSEL1 pin-strap |
 | Inductor per phase | 0.27 µH nominal | assumed | first simulation point |
 | Total output current | 30 A typical, 50 A high-load, 60 A peak | target / assumed | design points |
 | Phase current | 25 A, 30 A under ideal sharing | calculated | $I_{phase}=I_{OUT}/2$ |
@@ -88,9 +88,9 @@ The calculation script and input data are [plot_baseline.py](scripts/plot_baseli
 
 | Case ID | Content | Status |
 |---|---|---|
-| SIM-001 | 12 V, 375 kHz, 0.27 µH/phase, startup, light load | blocked |
-| SIM-002 | 12 V, 375 kHz, 0.27 µH/phase, 50 A steady state | blocked |
-| SIM-003 | 12 V, 375 kHz, 0.27 µH/phase, 60 A steady state | blocked |
+| SIM-001 | 12 V, 550 kHz, 0.27 µH/phase, startup, light load | blocked |
+| SIM-002 | 12 V, 550 kHz, 0.27 µH/phase, 50 A steady state | blocked |
+| SIM-003 | 12 V, 550 kHz, 0.27 µH/phase, 60 A steady state | blocked |
 | SIM-004 | 10.8/12/13.2 V, COUT-A/B, LT-000 through LT-004 | simulated, averaged equivalent model |
 | SIM-005 | pre-biased startup | blocked |
 | SIM-006 | two-phase current sharing and phase interleaving | blocked |
@@ -104,10 +104,10 @@ The calculation script and input data are [plot_baseline.py](scripts/plot_baseli
 | Metric | Value | Unit | Evidence | Condition/range | Target | Assessment | Source |
 |---|---:|---|---|---|---|---|---|
 | Phase current | 25.00 / 30.00 | A | calculated | 50 / 60 A total | TBD | informational | `data/vccint_calculated_baseline.csv` |
-| Per-phase inductor ripple | 7.80 | A p-p | calculated | 375 kHz, 0.27 µH, 50/60 A | TBD | informational | calculation script |
-| Ripple / phase current | 31.20 / 26.00 | % | calculated | 50 / 60 A total | initial ~20–30% | 50 A slightly high, 60 A in range | calculation script |
-| Inductor peak current | 28.90 / 33.90 | A | calculated | 50 / 60 A total | below device/inductor limit | not assessed | calculation script |
-| Inductor RMS current | 25.10 / 30.08 | A | calculated | 50 / 60 A total | below thermal rating | not assessed | calculation script |
+| Per-phase inductor ripple | 5.32 | A p-p | calculated | 550 kHz, 0.27 µH, 50/60 A | TBD | informational | calculation script |
+| Ripple / phase current | 21.27 / 17.73 | % | calculated | 50 / 60 A total | initial ~20–30% | both in range | calculation script |
+| Inductor peak current | 27.66 / 32.66 | A | calculated | 50 / 60 A total | below device/inductor limit | not assessed | calculation script |
+| Inductor RMS current | 25.05 / 30.04 | A | calculated | 50 / 60 A total | below thermal rating | not assessed | calculation script |
 
 ### Simulated results
 
@@ -153,12 +153,12 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 - Evidence: calculated
 - Data source: [vccint_calculated_baseline.csv](data/vccint_calculated_baseline.csv)
 - Generation: Python, Matplotlib, [sci_style.py](../../../../../../Users/Ashin/.copilot/skills/engineering-report-generator/scripts/sci_style.py), command `python scripts/plot_baseline.py`
-- Parameters: 325/375/450/550 kHz, 50/60 A, ideal current sharing
+- Parameters: 325/375/450/550 kHz, 0.27 µH, 50/60 A, ideal current sharing
 - Coordinates and units: x = total output current (A), y = per-phase inductor ripple current (A p-p)
-- Samples and uncertainty: n = 6 calculated operating points, uncertainty N/A
+- Samples and uncertainty: n = 8 calculated operating points, uncertainty N/A
 - Reproducibility: available, source CSV and script included
 - Export: PDF and PNG, PNG 300 dpi, actual 149.2 × 85.9 mm
-- Conclusion: calculated ripple is approximately 7.80 A p-p at 375 kHz, 0.27 µH, and 60 A. This does not replace the PSpice result.
+- Conclusion: calculated ripple is approximately 5.32 A p-p at 550 kHz, 0.27 µH, and 60 A. This does not replace the PSpice result.
 
 ![F-001](figures/F-001_inductor_ripple_baseline.png)
 
@@ -201,31 +201,32 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 - Evidence: calculated
 - Data source: [vccint_calculated_baseline.csv](data/vccint_calculated_baseline.csv)
 - Generation: Python, Matplotlib, sci_style.py, command `python scripts/plot_baseline.py`
-- Parameters: 60 A total output, ideal current sharing
+- Parameters: 0.27 µH, 60 A total output, ideal current sharing
 - Coordinates and units: x = switching frequency (kHz), y = inductor ripple / phase current (%)
 - Samples and uncertainty: n = 4 calculated operating points, uncertainty N/A
 - Reproducibility: available, source CSV and script included
 - Export: PDF and PNG, PNG 300 dpi, actual 148.5 × 85.7 mm
-- Conclusion: calculated ripple ratio is 26.0% at 375 kHz, 0.27 µH, and 60 A.
+- Conclusion: calculated ripple ratio is 17.73% at 550 kHz, 0.27 µH, and 60 A (26.0% at the former 375 kHz baseline).
 
 ![F-002](figures/F-002_ripple_ratio_60A.png)
 
 ## Risks, limitations, and unverified items
 
 1. **IC-level PSpice simulation was not executed**. NGSpice ran the averaged equivalent power-stage model, but the TI TPS546D24A `.DSN` cannot be executed directly by NGSpice. IC-level control-loop, startup, and protection results remain TBD.
-2. **Old `.prb` files are not applicable**. The project contains 2019 result files that do not demonstrate the current 0.85 V, 375 kHz, 0.27 µH operating point.
+2. **Old `.prb` files are not applicable**. The project contains 2019 result files that do not demonstrate the current 0.85 V, 550 kHz, 0.27 µH operating point.
 3. **A first input-voltage boundary is established**. Use 10.8 V / 12.0 V / 13.2 V as simulation corners and 11.4–12.6 V as the provisional normal server acceptance boundary. The target-server specification still needs confirmation.
 4. **A first engineering load-transient matrix is defined, but platform workload confirmation is still required**. Use 50→60 A / 1 µs as nominal, 40→60 A / 1 µs and 30→60 A / 100 ns as stress cases. Provisionally use ±20 mV instantaneous deviation and ≤100 µs recovery to ±1% VOUT.
 5. **Compensation and PMBus are not frozen**. `COMPENSATION_CONFIG`, addresses, OCP, soft-start, and NVM strategy require confirmation against actual Cout, L, and the startup window.
 6. **Inductor part number is not frozen**. 0.27 µH is only a nominal design point. Saturation curve, DCR, and thermal rating are TBD.
 7. **Remote-sense parasitics are not modeled**. PCB copper, vias, ESL, sense routing, and branch filtering are not included.
 8. **Thermal results are unverified**. Device, inductor, input capacitor, output capacitor, and PCB temperature rise are TBD.
+9. **550 kHz is the pin-strap baseline**. Table 7-8 supports 550 kHz; MSEL1 Rbot 26.1 kΩ to AGND with top open gives 550 kHz / COMPENSATION_CONFIG #18 at power-up without a PMBus host (375 kHz is not pin-strap selectable and is no longer the baseline). The 550 kHz custom compensation is COUT-A `22 14 48 2C 84` and COUT-B `22 18 46 2C 84`, optionally writable via PMBus; the calculator 10 A step estimates are 24.6 mV (COUT-A) and 20.2 mV (COUT-B), still requiring PSpice/prototype verification. External-circuit parameters, pin connections, footprints, and PSpice parameter mapping are in [VCCINT schematic design package](../../vccint-schematic-design-package.md).
 
 ## Reproduction steps
 
 1. Open `resource/TPS546D24A/simulation/slum708/TPS546D24A_PSPICE_2PHASE_TRANS/TPS546D24A_TRANS.OPJ` in a runnable TI PSpice environment.
 2. Confirm that `TPS546D24A_TRANS.LIB` and `TPS546D24ARVF_TRANS.OLB` are associated correctly.
-3. Set the two-phase parameters to 375 kHz, 0.27 µH per phase, and 0.85 V total output target.
+3. Set the two-phase parameters to 550 kHz, 0.27 µH per phase, and 0.85 V total output target (PSpice model `PINSTRAP=0`, `FREQUENCY=550K`; compensation parameters per the section 9 mapping table).
 4. Set 12 V input and explicitly define simulation temperature, input tolerance, and load-transient parameters.
 5. Run SIM-001 through SIM-008 and save raw waveforms, convergence logs, and project version.
 6. Place exported CSV or waveform files in `data/` and update the simulated-results table.
@@ -238,6 +239,9 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 ## Attachments and figure index
 
 - [VCCINT first-pass design-input table](../../vccint-design-inputs.md)
+- [VCCINT schematic design package](../../vccint-schematic-design-package.md)
+- [VCCINT BOM](../../../bom/vccint-bom.csv)
+- [VCCINT pin connection table](../../../schematic/vccint/vccint-pin-connections.csv)
 - [Calculated baseline CSV](data/vccint_calculated_baseline.csv)
 - [Averaged equivalent model netlist](data/vccint_two_phase_averaged.cir)
 - [Averaged equivalent model waveform CSV](data/vccint_two_phase_averaged.csv)
@@ -262,7 +266,7 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 | A-001 | Ideal two-phase current sharing | first design calculation | actual sharing error is not covered | PSpice and prototype measurement | open |
 | A-002 | 12 V is the nominal input | user confirmation | worst-case input is not covered | freeze board input range | open |
 | A-003 | 0.27 µH is the nominal inductor per phase | user confirmation | saturation and DCR are not covered | freeze part number and import parasitics | open |
-| A-004 | 375 kHz is the fixed switching frequency | user confirmation | frequency configuration and loss are unverified | review PMBus/Pin-Strap configuration | open |
+| A-004 | 550 kHz is the fixed switching frequency (MSEL1 pin-strap, Rbot 26.1 kΩ, top open) | user confirmation (2026-12-21) | frequency configuration and loss are unverified | measure frequency and verify thermal/efficiency on prototype | open |
 | A-005 | Remote sense is taken at the XCZU15EG load point | design constraint | PCB parasitics are not covered | schematic and PCB review | open |
 | A-006 | PMBus is enabled | user confirmation | addresses, pull-ups, and startup write timing are TBD | bus test and fault injection | open |
 
@@ -271,3 +275,4 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 | Version | Date | Author | Change |
 |---|---|---|---|
 | v0.1 | 2026-12-20 | Engineering | established the calculated baseline, simulation cases, and preliminary report |
+| v0.2 | 2026-12-21 | Engineering | baseline changed to 550 kHz (pin-strap); calculated ripple/peak/RMS, figures F-001/F-002, configuration codes, and risk items updated |

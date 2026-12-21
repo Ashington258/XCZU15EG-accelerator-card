@@ -7,6 +7,9 @@
 - [VCCINT 设计计划](vccint-design-plan.md)
 - [VCCINT 第一轮设计输入冻结表](vccint-design-inputs.md)
 - [VCCINT TI 计算器回填结果](calculator-results/vccint-calculator-results.md)
+- [VCCINT 外部电路与原理图设计包](vccint-schematic-design-package.md)（外部参数、引脚连接、封装、配置码和仿真参数映射）
+- [VCCINT BOM](../bom/vccint-bom.csv)
+- [VCCINT 引脚连接表](../schematic/vccint/vccint-pin-connections.csv)
 - [TPS74901 与低噪声 LDO 选型](resource/TPS74901/README.md)
 - [PCIe 与光模块 MGT 电源链分析](mgt-power-chain-analysis.md)
 
