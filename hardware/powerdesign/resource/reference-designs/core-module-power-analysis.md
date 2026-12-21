@@ -36,6 +36,22 @@
 | 0.9 V MGTAVCC | 0.9 V，约 4 A | TPS7A8500，U30 | 由 1.26 V 前级经低噪声 LDO 生成 |
 | 1.2 V MGTAVTT | 1.2 V，约 4 A | TPS7A8500，U31 | 由 1.26 V 前级经低噪声 LDO 生成 |
 
+## MGT 电源链具体实现
+
+米联客核心模块原理图的电源页进一步给出了 MGT 后端的具体链路：
+
+```text
+12V_VIN
+└─ TPS54821 U29 → 1.26 V，约 8 A
+   ├─ TPS7A8500 U30 → 0.9V_MGTAVCC，约 4 A
+   └─ TPS7A8500 U31 → 1.2V_MGTAVTT，约 4 A
+
+VCCAUX / 1.8 V 辅助支路
+└─ 1.8V_MGTVCCAUX
+```
+
+这是一条“开关降压前级 + 两路低噪声 LDO 后级”的 MGT 供电链。`1.26 V` 前级让 0.9 V LDO 的压差较小，从而降低热耗散。当前项目的 PCIe 和光模块接口会启用 MGT，因此建议在首版原理图中预留同类链路。米联客标注的 0.9 V 和 1.2 V 后级约 4 A 应作为电源级能力和设计裕量参考，不能直接视为 XCZU15EG 的固定实际消耗。器件可以先按该拓扑设计，再根据实际 MGT 数量、电流和采购成本比较 `TPS7N49`、`TPS7A84A`、`TPS74901` 等后级 LDO。
+
 ## 时序特点
 
 原理图显示的主要依赖关系为：
@@ -52,7 +68,15 @@
 
 ## 对本项目的借鉴
 
-- 可以借鉴其将 VCCINT 和 PS 核心域集中到高电流电源的思路。
+米联客的 DDR 供电拓扑可以作为当前项目的参考基线，但应按当前 DDR 颗粒数量重新计算电流和输出容量。建议保持以下结构：
+
+- `DDR_1V2` 作为 PS DDR 和 PL DDR 的 VDD/VDDQ 主电源。
+- PS DDR 保留 `PSDDR_VPP`、`PSDDR_VTT` 和各组 `PSDDR_VREF` 网络。
+- PL DDR 保留独立的 TPS51200 类器件，生成 `PL_DDRVTT` 和 `PL_VTTREF`。
+- PL DDR 的 `DDR_2V5` 采用独立 2.5 V 电源，不从 VTT 或 VDDQ 派生。
+- PS DDR 和 PL DDR 的 VTT、VREF 不能合并为一条无区分的网络。
+
+可以借鉴其将 VCCINT 和 PS 核心域集中到高电流电源的思路。
 - 可以借鉴 MGT 电源采用“开关降压 + 低噪声 LDO”的结构。
 - 网表确认 PL DDR 使用 TPS51200DRCR U9 处理 `PL_DDRVTT` 和 `PL_VTTREF`，PS DDR 则使用 `PSDDR_VTT` 与 `PSDDR_VREFA/B/C/D` 网络。当前项目应将两套终端电源分开设计。
 - 可以借鉴 TPS51200/TPS51206 处理 PL DDR VTT/VREF 的方法，但不能把参考设计中的器件型号直接替换为当前项目的最终选型。

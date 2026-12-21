@@ -9,6 +9,7 @@
 - [开发底板电源分析](baseboard-power-analysis.md)
 - [开发底板 Power Tree](Power_Tree_Reference_Baseboard.drawio)
 - [社区参考 DDR4 电源分析](reference-ddr4-power-analysis.md)
+- [TI PMP12004-HE 参考设计资料](PMP12004-HE/README.md)
 - [开源社区原理图和网表](open-source-netlist/)
 - [参考 Power Tree 图片](images/reference-power-tree.png)
 

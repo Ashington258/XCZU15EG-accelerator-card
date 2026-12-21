@@ -13,6 +13,7 @@ TPS6508640 的具体 OTP/预编程后缀必须在下单前锁定。通用 TPS650
 - [TI PSpice for TI](https://www.ti.com/tool/PSPICE-FOR-TI)
 - [TI 参考设计搜索](https://www.ti.com/reference-designs/index.html)
 - [TI 电源管理产品搜索](https://www.ti.com/power-management/overview.html)
+- [TI PMP12004-HE 参考设计](../reference-designs/PMP12004-HE/README.md)
 
 ## 已核对的关键参数
 
