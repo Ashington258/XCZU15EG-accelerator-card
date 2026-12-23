@@ -57,6 +57,8 @@ Project Outputs for */
 *.tmp
 *.bak
 ~$*
+*.stdout
+*.stderr
 
 # ---- PSpice / Capture 运行时产物 ----
 *.DSNlck
@@ -72,6 +74,8 @@ hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSp
 hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.cir
 hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.out
 hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.dat
+hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.json
+hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.csd
 
 # ---- 第三方参考设计资料（本地保留，不推送）----
 hardware/powerdesign/resource/reference-designs/HW_F25_9EG_15EG/
