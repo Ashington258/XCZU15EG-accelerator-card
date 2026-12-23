@@ -10,6 +10,7 @@
 - [VCCINT 外部电路与原理图设计包](vccint-schematic-design-package.md)（外部参数、引脚连接、封装、配置码和仿真参数映射）
 - [VCCINT PSpice 仿真计划](reports/vccint-first-simulation/pspice-simulation-plan.md)（PSpice for TI 23.1 环境预检、测试平台、工况矩阵）
 - [VCCINT 第一轮两相 Stack 仿真报告](reports/vccint-first-simulation/report_zh.md)
+- [VCCINT 两相稳态 PSpice 仿真核对报告（P0-000）](reports/vccint-pspice-simulation/vccint_pspice_simulation_report_zh.md)（求解完成，稳压和均流未通过）
 - [VCCINT BOM](../bom/vccint-bom.csv)
 - [VCCINT 引脚连接表](../schematic/vccint/vccint-pin-connections.csv)
 - [TPS74901 与低噪声 LDO 选型](resource/TPS74901/README.md)

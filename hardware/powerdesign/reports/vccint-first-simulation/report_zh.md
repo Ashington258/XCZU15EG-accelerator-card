@@ -1,5 +1,7 @@
 # VCCINT 第一轮两相 Stack 仿真报告
 
+> [P0-000 芯片级仿真已完成，稳压和均流未通过。以下为此前的基线报告。](../vccint-pspice-simulation/vccint_pspice_simulation_report_zh.md)
+
 | 字段 | 内容 |
 |---|---|
 | 报告类型 | simulation |

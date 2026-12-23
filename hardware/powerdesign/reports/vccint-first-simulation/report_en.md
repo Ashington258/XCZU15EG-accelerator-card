@@ -1,5 +1,7 @@
 # VCCINT First Two-Phase Stack Simulation Report
 
+> [P0-000 completed. Regulation and sharing failed. The baseline below predates this run.](../vccint-pspice-simulation/vccint_pspice_simulation_report_en.md)
+
 | Field | Content |
 |---|---|
 | Report type | simulation |
