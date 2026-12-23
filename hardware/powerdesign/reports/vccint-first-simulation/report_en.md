@@ -315,3 +315,8 @@ The following is the single current design baseline. `target` is a design target
 | Compensation | Power-on default #18, code `22 14 48 2C 84`. PSpice uses explicit equivalent parameters for diagnosis | Receives master settings over BCX | target / assumed |
 
 In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0/180` and explicit compensation are diagnostic model controls. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. P0-001 changes only the MSEL2 stack configuration. Compensation and magnetics remain unfrozen until it passes.
+## Standardized Capture project
+
+The runnable project structure is documented in [standardized/README.md](pspice/standardized/README.md). The current case instructions are [run-P0-001.md](pspice/standardized/docs/run-P0-001.md) and [P0-001-datasheet-stack.md](pspice/standardized/docs/P0-001-datasheet-stack.md). The parent `pspice/TPS546D24A_TRANS.opj` remains the golden baseline and must not be used for P0-001.
+
+> Important status note: the standardized directories are structural working copies. The copied DSN is not electrically prevalidated as P0-001. Capture must regenerate the NET after the documented edits, and the resulting OUT/DAT must be checked before treating the case as a new simulation.

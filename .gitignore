@@ -89,6 +89,13 @@ hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSp
 hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.dat
 hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.json
 hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.csd
+# standardized 工程工作副本内的 PSpice 运行生成物（本地保留，不入库）
+hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.net
+hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.cir
+hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.out
+hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.dat
+hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.json
+hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.csd
 
 # ---- 第三方参考设计资料（本地保留，不推送）----
 hardware/powerdesign/resource/reference-designs/HW_F25_9EG_15EG/

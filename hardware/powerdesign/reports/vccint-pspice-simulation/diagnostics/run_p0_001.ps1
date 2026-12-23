@@ -14,7 +14,7 @@ $old=Get-ChildItem $dir -Filter 'P0-001_datasheet_stack.*' | Where-Object { $_.E
 if($old) { throw "Old P0-001 output exists. Move it aside before rerunning: $($old.Name -join ', ')" }
 Write-Host 'PASS: P0-001 standalone netlist checks.' -ForegroundColor Green
 Write-Host 'Running outside the Capture OPJ project.'
-$proc=Start-Process -FilePath $exe -ArgumentList @('-r',$cir) -WorkingDirectory $dir -PassThru
+$proc=Start-Process -FilePath $exe -ArgumentList @('/r',$cir) -WorkingDirectory $dir -PassThru
 $deadline=(Get-Date).AddSeconds($TimeoutSeconds)
 while((Get-Date) -lt $deadline) {
   $dat=Join-Path $dir 'P0-001_datasheet_stack.dat'
