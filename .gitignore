@@ -75,6 +75,8 @@ Project Outputs for */
 *.prb
 *.LIBsig
 *.liberrorLog
+# Capture 自动保存的工程预览截图不入库
+hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS.png
 # PSpice 诊断目录：仅保留 P0-001 输入与运行脚本，本机模型库副本和仿真输出不入库
 hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/*
 !hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/P0-001_datasheet_stack.cir
