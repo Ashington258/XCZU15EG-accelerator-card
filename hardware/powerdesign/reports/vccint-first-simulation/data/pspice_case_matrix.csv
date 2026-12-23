@@ -1,0 +1,45 @@
+﻿case_id,batch,sim_id,description,vin_V,iout_A,cout,comp_config,steady_state,event,tstop_us,max_step_ns,priority,notes
+P0-000,1,SIM-000,Bring-up steady state 12V 50A COUT-A,12,50,COUT-A,2214482C84,1,none,300,20,P0,"Gate for all cases: VOUT, fsw, 180deg, VSHARE, PGOOD"
+P2-12-50A-A,1,SIM-002/003,12V 50A steady COUT-A,12,50,COUT-A,2214482C84,1,none,300,20,P1,"ripple, phase sharing, VSW ringing, PGOOD"
+P2-12-50A-B,1,SIM-002/003,12V 50A steady COUT-B,12,50,COUT-B,2218462C84,1,none,300,20,P1,"ripple, phase sharing, VSW ringing, PGOOD"
+P2-12-60A-A,1,SIM-002/003,12V 60A steady COUT-A,12,60,COUT-A,2214482C84,1,none,300,20,P1,"ripple, phase sharing, VSW ringing, PGOOD"
+P2-12-60A-B,1,SIM-002/003,12V 60A steady COUT-B,12,60,COUT-B,2218462C84,1,none,300,20,P1,"ripple, phase sharing, VSW ringing, PGOOD"
+P2-10.8-60A-A,1,SIM-003,10.8V 60A steady COUT-A,10.8,60,COUT-A,2214482C84,1,none,300,20,P1,input corner
+P2-10.8-60A-B,1,SIM-003,10.8V 60A steady COUT-B,10.8,60,COUT-B,2218462C84,1,none,300,20,P1,input corner
+P2-13.2-60A-A,1,SIM-003,13.2V 60A steady COUT-A,13.2,60,COUT-A,2214482C84,1,none,300,20,P1,input corner
+P2-13.2-60A-B,1,SIM-003,13.2V 60A steady COUT-B,13.2,60,COUT-B,2218462C84,1,none,300,20,P1,input corner
+P1-012-0A-A,2,SIM-001,no load startup,12,0,COUT-A,2214482C84,0,startup,5000,50,P1,"TON_RISE=3M; monotonicity, overshoot, PGOOD delay"
+P1-012-50A-A,2,SIM-001,50A startup,12,50,COUT-A,2214482C84,0,startup,5000,50,P1,"TON_RISE=3M; monotonicity, overshoot, PGOOD delay"
+P1-012-60A-A,2,SIM-001,60A startup,12,60,COUT-A,2214482C84,0,startup,5000,50,P1,"TON_RISE=3M; monotonicity, overshoot, PGOOD delay"
+P1-108-60A-A,2,SIM-001,low-line 60A startup,10.8,60,COUT-A,2214482C84,0,startup,5000,50,P1,"TON_RISE=3M; monotonicity, overshoot, PGOOD delay"
+P1-132-60A-A,2,SIM-001,high-line 60A startup,13.2,60,COUT-A,2214482C84,0,startup,5000,50,P1,"TON_RISE=3M; monotonicity, overshoot, PGOOD delay"
+P1-012-50A-B,2,SIM-001,COUT-B startup,12,50,COUT-B,2218462C84,0,startup,5000,50,P1,"TON_RISE=3M; monotonicity, overshoot, PGOOD delay"
+P5-030,2,SIM-005,Prebiased startup 0.3V 0A COUT-A,12,0,COUT-A,2214482C84,0,prebias_0.3V,5000,50,P2,"no reverse current, monotonic"
+P5-040,2,SIM-005,Prebiased startup 0.4V 0A COUT-A,12,0,COUT-A,2214482C84,0,prebias_0.4V,5000,50,P2,"no reverse current, monotonic"
+P5-060,2,SIM-005,Prebiased startup 0.6V 0A COUT-A,12,0,COUT-A,2214482C84,0,prebias_0.6V,5000,50,P2,"no reverse current, monotonic"
+P4-LT001-A,3,SIM-004,Load step 50->60A 1us 12V COUT-A,12,55,COUT-A,2214482C84,1,LT001,5000,50,P1,deviation and recovery; LT001 nominal target
+P4-LT001-B,3,SIM-004,Load step 50->60A 1us 12V COUT-B,12,55,COUT-B,2218462C84,1,LT001,5000,50,P1,deviation and recovery; LT001 nominal target
+P4-LT002-A,3,SIM-004,Load step 60->50A 1us 12V COUT-A,12,55,COUT-A,2214482C84,1,LT002,5000,50,P1,deviation and recovery; LT001 nominal target
+P4-LT002-B,3,SIM-004,Load step 60->50A 1us 12V COUT-B,12,55,COUT-B,2218462C84,1,LT002,5000,50,P1,deviation and recovery; LT001 nominal target
+P4-LT003-A,3,SIM-004,Load step 40->60A 1us 12V COUT-A,12,55,COUT-A,2214482C84,1,LT003,5000,50,P1,deviation and recovery; LT001 nominal target
+P4-LT003-B,3,SIM-004,Load step 40->60A 1us 12V COUT-B,12,55,COUT-B,2218462C84,1,LT003,5000,50,P1,deviation and recovery; LT001 nominal target
+P4-LT004-A,3,SIM-004,Load step 30->60A 100ns 12V COUT-A,12,55,COUT-A,2214482C84,1,LT004,5000,20,P1,deviation and recovery; LT001 nominal target
+P4-LT004-B,3,SIM-004,Load step 30->60A 100ns 12V COUT-B,12,55,COUT-B,2218462C84,1,LT004,5000,20,P1,deviation and recovery; LT001 nominal target
+P4-LT006-A,3,SIM-004,Load step 50<->60A 100kHz 10cyc 12V COUT-A,12,55,COUT-A,2214482C84,1,LT006,5200,20,P1,deviation and recovery; LT001 nominal target
+P4-LT006-B,3,SIM-004,Load step 50<->60A 100kHz 10cyc 12V COUT-B,12,55,COUT-B,2218462C84,1,LT006,5200,20,P1,deviation and recovery; LT001 nominal target
+P4-LT005-A,3,SIM-004,Load step 0->60A 1us after startup COUT-A,12,0,COUT-A,2214482C84,0,LT005,8000,50,P2,after startup; output-cap stress
+P4-LT005-B,3,SIM-004,Load step 0->60A 1us after startup COUT-B,12,0,COUT-B,2218462C84,0,LT005,8000,50,P2,after startup; output-cap stress
+P4-LT001-10.8-A,3,SIM-004,Load step 50->60A 1us 10.8V COUT-A,10.8,55,COUT-A,2214482C84,1,LT001,5000,50,P1,input corner envelope
+P4-LT001-10.8-B,3,SIM-004,Load step 50->60A 1us 10.8V COUT-B,10.8,55,COUT-B,2218462C84,1,LT001,5000,50,P1,input corner envelope
+P4-LT001-13.2-A,3,SIM-004,Load step 50->60A 1us 13.2V COUT-A,13.2,55,COUT-A,2214482C84,1,LT001,5000,50,P1,input corner envelope
+P4-LT001-13.2-B,3,SIM-004,Load step 50->60A 1us 13.2V COUT-B,13.2,55,COUT-B,2218462C84,1,LT001,5000,50,P1,input corner envelope
+P6-mis-L1m-L2p,3,SIM-006,L1 -10% / L2 +10% (0.243/0.297uH),12,60,COUT-A,2214482C84,1,none,300,20,P2,current sharing imbalance
+P6-mis-L1p-L2m,3,SIM-006,L1 +10% / L2 -10% (0.297/0.243uH),12,60,COUT-A,2214482C84,1,none,300,20,P2,current sharing imbalance
+P6-mis-DCR1p-DCR2m,3,SIM-006,DCR1 +10% / DCR2 -10% (1.65/1.35mOhm),12,60,COUT-A,2214482C84,1,none,300,20,P2,current sharing imbalance
+P6-mis-DCR1m-DCR2p,3,SIM-006,DCR1 -10% / DCR2 +10% (1.35/1.65mOhm),12,60,COUT-A,2214482C84,1,none,300,20,P2,current sharing imbalance
+P6-mis-combined,3,SIM-006,L and DCR +/-10% combined worst,12,60,COUT-A,2214482C84,1,none,300,20,P2,current sharing imbalance
+P7-001-OCP,4,SIM-007,OCP: load 60A -> 110A or short (IOUT_OC_FAULT_LIMIT=52),12,60,COUT-A,2214482C84,1,fault,5000,50,P2,"fault behavior, PGOOD"
+P7-002-OVP,4,SIM-007,OVP: force VOUT above VOUT_OV_LIMIT,12,60,COUT-A,2214482C84,1,fault,5000,50,P2,"fault behavior, PGOOD"
+P7-003-UVP,4,SIM-007,UVP: force VOUT below VOUT_UV_LIMIT,12,60,COUT-A,2214482C84,1,fault,5000,50,P2,"fault behavior, PGOOD"
+P7-004-EN,4,SIM-007,EN off then on: soft stop and restart,12,60,COUT-A,2214482C84,1,fault,5000,50,P2,"fault behavior, PGOOD"
+P8-001-LOSS,4,SIM-008,Loss estimate from steady-state runs (Pin-Pout),12,60,COUT-A,2214482C84,1,none,300,20,P2,post-process from P2 runs; model has no temperature model

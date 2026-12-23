@@ -303,6 +303,8 @@ PVIN_12V ──┬── U1 PVIN(21-25) ── U1 SW(8-12) ── L1 ──┐
 在原理图/PSpice 顶层中仍按第 4 节连接外围器件：每相 4 × 22 µF + 10 nF + 0.1 µF 输入、L = 0.27 µH、输出电容按 COUT-A 或 COUT-B、AVIN 10 Ω + 1 µF、VDD5 4.7 µF、BP1V5 2.2 µF（到 DRTN）、BOOT 0.1 µF + 0 Ω、SW 吸收 1 nF + 1 Ω、VOSNS/GOSNS 49.9 Ω + 100 pF、从机 GOSNS 10 kΩ 到 BP1V5、VSHARE 33 pF、PGD 10 kΩ 到 VDD5、PMBus 上拉 4.7 kΩ 到 3.3 V。
 注意：NGSpice 不能执行 TI 的加密 `.LIB`；本仓库当前 NGSpice 只能跑平均等效模型（见 [report_zh.md](reports/vccint-first-simulation/report_zh.md)）。芯片级启动/控制环/保护必须在可运行 PSpice 的环境中执行。
 
+本机 PSpice for TI 23.1 已完成 TI 原厂两相稳态工程的瞬态求解。早期手写网表触发的 `SimSrvr` 崩溃原因待定位。原厂 0.8 V / 40 A 对照、参数化诊断步骤及 44 个 VCCINT 工况见 [PSpice 仿真计划](reports/vccint-first-simulation/pspice-simulation-plan.md)。
+
 ## 10. 开关频率候选对比（含 1100 kHz 评估）
 
 > 本节是对“既然频率可以很高，为什么不直接用 1100 kHz 缩小电感”的评估。**当前冻结基线已改为 550 kHz（MSEL1 引脚配置、免 PMBus 频率配置）**；1100 kHz 仍是合法候选，但需要按下面的代价和验证项决定是否进一步提升。原 375 kHz 候选仅在历史记录中保留（375 kHz 不在引脚可配置表内，只能 PMBus 写）。

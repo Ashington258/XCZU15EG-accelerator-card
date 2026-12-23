@@ -1,0 +1,39 @@
+VCCINT steady-state cross-check - ideal PWM sources, no controller
+.param fs=550k T={1/fs} vin=12 vref=0.85 dcr=1.5m edge=1n
+.param amps=50 ceff=1500u
+* Compensate mean winding drop and the area of the two linear edges.
+.param width={(vref+amps*dcr/2)*T/vin-edge}
+VA a 0 pulse(0 {vin} 0 {edge} {edge} {width} {T})
+VB b 0 pulse(0 {vin} {T/2} {edge} {edge} {width} {T})
+LA a x 270n ic={amps/2}
+LB b y 270n ic={amps/2}
+RA x out {dcr}
+RB y out {dcr}
+RESR out vc 1.5m
+COUT vc 0 {ceff} ic={vref}
+RLOAD out 0 {vref/amps}
+.options reltol=1e-6
+.control
+set noaskquit
+set numdgt=9
+echo cout_uF load_A vavg_V ripple_Vpp ia_A ib_A ia_pp_A ib_pp_A > vccint_interleaved_check.txt
+foreach cap 1500 2200
+  foreach load 50 60
+    alterparam amps = $load
+    reset
+    alter COUT = $cap * 1e-6
+    print @cout[capacitance] @rload[resistance]
+    tran 0.5n 1m 950u 0.5n uic
+    meas tran vavg avg v(out) from=963.636363636u to=1m
+    meas tran ripple pp v(out) from=963.636363636u to=1m
+    meas tran ia avg i(LA) from=963.636363636u to=1m
+    meas tran ib avg i(LB) from=963.636363636u to=1m
+    meas tran ppa pp i(LA) from=963.636363636u to=1m
+    meas tran ppb pp i(LB) from=963.636363636u to=1m
+    echo $cap $load $&vavg $&ripple $&ia $&ib $&ppa $&ppb >> vccint_interleaved_check.txt
+    destroy all
+  end
+end
+quit
+.endc
+.end

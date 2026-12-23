@@ -60,6 +60,7 @@
 | 仿真模型 | `TPS546D24ARVF_TRANS.OLB`、`TPS546D24A_TRANS.LIB` | assumed | 本地 TI 资料 |
 | PSpice 工程 | `TPS546D24A_TRANS.DSN` / `.OPJ` | assumed | 本地 TI 资料 |
 | 求解器 | NGSpice 41 | simulated | Conda 环境 `spice`，平均等效模型 |
+| 原厂工程对照（2026-12-23） | PSpice for TI 23.1.0 | simulated | TI 两相 12 V → 0.8 V / 40 A 稳态瞬态分析完成，804.17 s，`JOB CONCLUDED`。仅验证求解流程，未验收 0.85 V 设计。复现条件及警告见[计划第 6 节](pspice-simulation-plan.md)。 |
 | 操作系统 | Windows | measured | 当前工作环境 |
 | 仿真温度 | TBD | assumed | 尚未设置 |
 | 输入文件校验和 | TBD | TBD | 尚未计算 |
@@ -98,6 +99,19 @@ $$I_{L,RMS}=\sqrt{I_{phase}^2+\frac{\Delta I_L^2}{12}}$$
 | SIM-008 | 器件、电感和 PCB 热损耗 | blocked |
 
 ## 结果
+
+### 12 V 两相交错开关校核（NGSpice 41，simulated）
+
+| 有效输出容量 | 标称负载 | 输出纹波峰峰值 | 两相平均电流 | 每相纹波峰峰值 |
+|---|---:|---:|---:|---:|
+| 1.50 mF | 50 A | 7.013 mV | 25.006 / 24.994 A | 5.533 A |
+| 2.20 mF | 50 A | 7.012 mV | 25.006 / 24.994 A | 5.532 A |
+| 1.50 mF | 60 A | 6.949 mV | 30.006 / 29.994 A | 5.575 A |
+| 2.20 mF | 60 A | 6.948 mV | 30.006 / 29.994 A | 5.575 A |
+
+[开关校核网表](data/vccint_interleaved_check.cir) 使用理想 550 kHz、180° 交错 PWM，边沿 1 ns，每相 270 nH、DCR 1.5 mΩ，整组 ESR 1.5 mΩ，电阻负载。占空比预先补偿绕组压降，因此均值 0.85 V 由输入设定，每相纹波也高于零 DCR 计算值 5.32 A。两组电容在相同 ESR 下的稳态纹波接近，需结合负载阶跃选型。交错时序和两相对称性均为模型输入，不能据此验收控制器或均流。
+
+在 `data` 目录执行 `ngspice -b vccint_interleaved_check.cir`，按末 20 个完整周期统计[测量结果](data/vccint_interleaved_check.txt)。最大步长从 2 ns 收紧到 0.5 ns 后，输出纹波变化不超过 0.071 mV。独立的 [PSpice P0-000 工况](pspice/P0-000.cir) 尚未确认求解输出。
 
 ### Calculated 结果
 
@@ -240,6 +254,9 @@ $$I_{L,RMS}=\sqrt{I_{phase}^2+\frac{\Delta I_L^2}{12}}$$
 
 - [VCCINT 第一轮设计输入冻结表](../../vccint-design-inputs.md)
 - [VCCINT 外部电路与原理图设计包](../../vccint-schematic-design-package.md)
+- [VCCINT 两相 Capture 工程（0.85 V，50 A，待运行）](pspice/TPS546D24A_TRANS.opj)
+- [VCCINT PSpice 仿真计划与操作步骤](pspice-simulation-plan.md)
+- [PSpice 工况矩阵](data/pspice_case_matrix.csv)
 - [VCCINT BOM](../../../bom/vccint-bom.csv)
 - [VCCINT 引脚连接表](../../../schematic/vccint/vccint-pin-connections.csv)
 - [计算基线 CSV](data/vccint_calculated_baseline.csv)

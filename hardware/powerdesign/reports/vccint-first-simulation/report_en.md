@@ -60,6 +60,7 @@ The TI TPS546D24A two-phase PSpice project and model files are present locally. 
 | Simulation model | `TPS546D24ARVF_TRANS.OLB`, `TPS546D24A_TRANS.LIB` | assumed | local TI material |
 | PSpice project | `TPS546D24A_TRANS.DSN` / `.OPJ` | assumed | local TI material |
 | Solver | NGSpice 41 | simulated | Conda `spice` environment, averaged equivalent model |
+| TI reference run (2026-12-23) | PSpice for TI 23.1.0 | simulated | The two-phase 12 V to 0.8 V, 40 A reference completed transient analysis in 804.17 s (`JOB CONCLUDED`). The 0.85 V design remains unverified. See [plan section 6](pspice-simulation-plan.md) for settings and warnings. |
 | Operating system | Windows | measured | current work environment |
 | Simulation temperature | TBD | assumed | not configured |
 | Input file checksums | TBD | TBD | not calculated |
@@ -98,6 +99,19 @@ The calculation script and input data are [plot_baseline.py](scripts/plot_baseli
 | SIM-008 | device, inductor, and PCB thermal loss | blocked |
 
 ## Results
+
+### Interleaved switching check at 12 V (NGSpice 41, simulated)
+
+| Effective COUT | Nominal load | Output ripple p-p | Phase A / B mean | Phase ripple p-p |
+|---|---:|---:|---:|---:|
+| 1.50 mF | 50 A | 7.013 mV | 25.006 / 24.994 A | 5.533 A |
+| 2.20 mF | 50 A | 7.012 mV | 25.006 / 24.994 A | 5.532 A |
+| 1.50 mF | 60 A | 6.949 mV | 30.006 / 29.994 A | 5.575 A |
+| 2.20 mF | 60 A | 6.948 mV | 30.006 / 29.994 A | 5.575 A |
+
+The [switching check](data/vccint_interleaved_check.cir) imposes ideal 550 kHz PWM with 180° interleaving, 1 ns edges, 270 nH and 1.5 mΩ DCR per phase, 1.5 mΩ bank ESR and a resistive load. Duty includes winding drop, so the 0.85 V mean is set by construction. This explains the higher phase ripple than the zero-DCR 5.32 A estimate. The two banks give nearly identical ripple at equal ESR. Compare load steps before selecting a bank. The imposed timing and matched phases cannot verify controller operation or current sharing.
+
+Run `ngspice -b vccint_interleaved_check.cir` in `data` to regenerate the [last 20 cycles of measurements](data/vccint_interleaved_check.txt) at a 0.5 ns maximum step. Reducing the step from 2 ns changed output ripple by at most 0.071 mV. The separate [PSpice P0-000 case](pspice/P0-000.cir) has no confirmed solver output yet.
 
 ### Calculated results
 
@@ -240,6 +254,9 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 
 - [VCCINT first-pass design-input table](../../vccint-design-inputs.md)
 - [VCCINT schematic design package](../../vccint-schematic-design-package.md)
+- [VCCINT two-phase Capture project (0.85 V, 50 A, pending execution)](pspice/TPS546D24A_TRANS.opj)
+- [VCCINT PSpice simulation plan and run instructions](pspice-simulation-plan.md)
+- [PSpice case matrix](data/pspice_case_matrix.csv)
 - [VCCINT BOM](../../../bom/vccint-bom.csv)
 - [VCCINT pin connection table](../../../schematic/vccint/vccint-pin-connections.csv)
 - [Calculated baseline CSV](data/vccint_calculated_baseline.csv)
