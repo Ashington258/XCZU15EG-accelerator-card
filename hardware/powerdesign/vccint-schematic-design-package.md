@@ -51,7 +51,7 @@
 
 | 功能 | 位号建议 | 参数 | 建议封装/额定 | 数量 | 说明 |
 |---|---|---|---:|---:|---|
-| 主控 | U1, U2 | `TPS546D24ARVFR` | LQFN-CLIP RVF（RVF0040A），40 pin，5.0 × 7.0 × 1.52 mm，0.5 mm pitch，散热焊盘 3.3 × 5.3 mm | 2 | U1 = master（PHASE 0），U2 = slave（180°） |
+| 主控 | U1, U2 | `TPS546D24ARVFR` | LQFN-CLIP RVF（RVF0040A），40 pin，5.0 × 7.0 × 1.52 mm，0.5 mm pitch，散热焊盘 3.3 × 5.3 mm | 2 | U1 = master，U2 = slave；180° 交错由 U2 MSEL2 堆叠配置选择 |
 | 功率电感 | L1, L2 | 0.27 µH ±20%，$I_{sat}$ ≥ 45 A，$I_{rms}$ ≥ 35 A，DCR ≤ 1.5 mΩ | 屏蔽模压电感，约 10 × 10 mm 级，2 焊盘 | 2 | 0.27 µH 为标称；需按 DC-bias 曲线和 85 °C 温升复核料号。TI 两相参考设计使用 Coilcraft SLC1480-151ML（150 nH）；0.27 µH 对应系列料号需重新确认 |
 | PVIN 陶瓷主电容 | C_PVIN_22U | 22 µF / 25 V / X7R（≥1.5 × 13.2 V），12 V 下有效容量按 ≥ 50% 估 | 1210（3225 metric） | 每相 4（共 8） | 两相共 8 × 22 µF = 176 µF 标称，按 55% 有效约 97 µF，大于 30.91 µF 下限（60 A）；实际以料号 DC-bias 曲线为准 |
 | PVIN 高频旁路 | C_PVIN_10N | 10 nF / 50 V / X7R | 0402 | 每相 2（共 4） | 紧贴 PVIN–PGND 引脚/散热焊盘 |
@@ -138,7 +138,7 @@
 | 40 | BCX_DAT | `BCX_DAT` | 与 U2 pin 40 互连 |
 | 41 | Thermal pad | `PGND` | 充分焊接；散热过孔阵列 |
 
-### U2（Slave，PHASE = 180°）
+### U2（Slave，两相堆叠配置）
 
 | Pin | 名称 | 网络 | 外围/说明 |
 |---:|---|---|---|
@@ -402,3 +402,19 @@ PVIN_12V ──┬── U1 PVIN(21-25) ── U1 SW(8-12) ── L1 ──┐
 - [TI TPS546D24A 数据手册（PDF）](resource/TPS546D24A/datasheet/tps546d24a.pdf)
 - [TI 两相 PSpice 工程](resource/TPS546D24A/simulation/slum708/TPS546D24A_PSPICE_2PHASE_TRANS/TPS546D24A_TRANS.opj)
 - [第一轮仿真报告](reports/vccint-first-simulation/report_zh.md)
+
+## 2026-12-23 两相参数收束
+
+数据手册 Table 7-5 与 §8.3.12 优先于旧 Capture 参考工程属性。两相生产连接锁定为：
+
+| 项目 | U1 主机 | U2 从机 |
+|---|---|---|
+| 开关频率 | MSEL1 26.1 kΩ 到 AGND，top open，550 kHz / #18 | MSEL1 不使用，按 Table 7-5 短 PGND |
+| MSEL2 | 悬空，选择 3 ms、两相堆叠和最高电流阈值 | 短 PGND，选择从机和 180° 交错 |
+| VSEL | 17.8 kΩ 到 AGND，0.85 V 候选 | 短 PGND，从 BCX 接收主机设置 |
+| ADRSEL | 悬空，主 PMBus 地址候选 0x24 | 短 PGND |
+| GOSNS | 输出调节点地，Kelvin 返回 | 10 kΩ 到 BP1V5 |
+| PMB_CLK / PMB_DATA / SMB_ALRT / PGOOD | 按系统接口连接 | 短 PGND，不能接到主机系统总线 |
+| EN/UVLO、SYNC、VSHARE、BCX_CLK、BCX_DAT | 与 U2 形成堆叠连接 | 接主机对应信号 |
+
+P0-001 只把原始失败网表中的 U1 MSEL2 分压 `21.5 kΩ / 4.64 kΩ` 删除，以 1 MΩ 到 BP1V5 表示数据手册允许的悬空等效，并把模型中的 U2 `PHASE` 恢复为 0，让从机堆叠配置负责交错。550 kHz、270 nH、COUT-A、补偿参数和保护参数均保持不变。该用例用于隔离堆叠配置，不能把 1 MΩ 直接作为生产 BOM 器件。

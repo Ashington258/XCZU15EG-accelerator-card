@@ -1,4 +1,4 @@
-# VCCINT PSpice 仿真计划
+﻿# VCCINT PSpice 仿真计划
 
 | 字段 | 内容 |
 |---|---|
@@ -42,7 +42,7 @@
 按数据手册 Figure 8-11（两相应用）和 [VCCINT 引脚连接表](../../../schematic/vccint/vccint-pin-connections.csv) 搭建：
 
 - **U1（master，PHASE=0）**：`GOSNS_SLAVE` 接 GND（经 49.9 Ω），`VOSNS` 接负载端电压经 49.9 Ω，`VOSNS–GOSNS` 间 100 pF。
-- **U2（slave，PHASE=180）**：`GOSNS_SLAVE` 经 10.0 kΩ 接 `BP1V5_U2`；`VOSNS` 悬空；`VSEL/ADRSEL/MSEL1` 接 PGND；`MSEL2` 经 0 Ω 接 AGND。
+- **U2（slave，堆叠配置产生 180° 交错）**：`GOSNS_SLAVE` 经 10.0 kΩ 接 `BP1V5_U2`；`VOSNS` 悬空；`VSEL/ADRSEL/MSEL1` 接 PGND；`MSEL2` 经 0 Ω 接 PGND thermal pad。
 - **共用**：`VSHARE`（两器件互连，各 33 pF 到 AGND）、`SYNC`、`BCX_CLK`、`BCX_DAT`、`EN/UVLO`、`PMBUS_DATA/CLK`（4.7 kΩ 上拉到 3.3 V）、`SMB_ALERT`、`PGOOD`（10 kΩ 上拉到 VDD5）。
 - **每相**：PVIN 4 × 22 µF + 2 × 10 nF + 0.1 µF（1210/0402）；AVIN 10 Ω + 1 µF；VDD5 4.7 µF；BP1V5 2.2 µF（只接 DRTN）；BOOT 0.1 µF + 0 Ω；SW 吸收 1 nF + 1 Ω；L = 0.27 µH（含 DCR，按料号设定）；PGND/PAD 接地。
 - **输出**：COUT bank + ESR/ESL（COUT-A：4 × 470 µF 聚合物 + 8 × 47 µF 陶瓷 + 4 × 0.1 µF；COUT-B：6 × 470 µF + 10 × 47 µF）；负载为电流源 PWL（便于 1 µs / 100 ns 阶跃）。
@@ -180,7 +180,7 @@
 | 阶段 | 相对参考的改动 | 用途 |
 |---|---|---|
 | Reference | 原样引用 Capture NET，保留原厂求解设置 | 对比独立 CIR 与 Capture 调用路径 |
-| Parameters | 两相 `PINSTRAP=0`，U2 `PHASE=180`，保留 0.8 V / 40 A 与原厂补偿 | 排查参数模式与交错设置，需从 SW 波形确认实际相位 |
+| Parameters | 两相 `PINSTRAP=0`，U2 `PHASE=0`，由 MSEL2 stack strap 产生 180° 交错，保留 0.8 V / 40 A 与原厂补偿 | 排查参数模式与交错设置，需从 SW 波形确认实际相位 |
 | COUT-A / COUT-B | 参数模式，0.85 V / 17 mΩ、270 nH / 1.5 mΩ、等效输出电容、§3.2 补偿、恢复保护 | 仅用于 50 A 工作点调试。保留原厂输入、引脚网络及默认 OV/UV 限值，不能替代最终板级工况 |
 
 若某阶段失败，保留 CIR、NET、OUT、签名日志及该次崩溃记录，回退到上一成功阶段逐项比较。独立入口仅做静态核对，原厂工程的结果不能外推到这些入口。
@@ -197,7 +197,7 @@
 | 项目 | Capture 工程设置 |
 |---|---|
 | 输入与负载 | 12 V → 0.85 V，`Rload={VOUT/ILOAD}`，50 A 标称即 17 mΩ。启动时负载电流随输出电压变化 |
-| 开关与补偿 | 每相 550 kHz、270 nH、1.5 mΩ，`PINSTRAP=0`、`PHASE=0/180`、`FAULT_IGNORE=0`，§3.2 的 COUT-A 优化补偿，需以 SW 波形确认相位 |
+| 开关与补偿 | 每相 550 kHz、270 nH、1.5 mΩ，`PINSTRAP=0`，U1/U2 `PHASE=0`，由堆叠配置产生 180° 交错、`FAULT_IGNORE=0`，§3.2 的 COUT-A 优化补偿，需以 SW 波形确认相位 |
 | 输出电容 | 原图 30 个并联 CESR 支路各设 50 µF / 45 mΩ，合计 1.50 mF / 1.5 mΩ。仅代表有效容量和 ESR，不能据此采购 30 颗电容 |
 | 时序与限制 | TON_RISE、TOFF_FALL 均为 3 ms，TON_DELAY 为 0.4 ms。保留原厂输入、使能及部分引脚网络。参数模式不验证 #18 或引脚软启动档位，不能替代无主控冷启动测试 |
 
@@ -233,3 +233,39 @@
 - 每相 270 nH、DCR 1.5 mΩ（选型上限），优先 Isat ≥45 A、Irms ≥35 A。60 A 均流时按 30 A/相估算铜损为 1.35 W/相，选型时优先降低 DCR。±10% 失配作为压力测试。
 - 稳态取末尾连续 20 个完整周期，平均电压 0.8415–0.8585 V，峰峰纹波 ≤8.5 mV。均流按各相平均值相对两相平均的偏差 ≤10% 筛查。以相邻上升沿测频率及相差，目标 550 kHz ±5%、180° ±10°。
 - 50 ↔ 60 A / 1 µs 在负载端记录相对 0.85 V 的最大绝对偏差，初筛 ≤20 mV。从边沿结束计时，100 µs 内回到 ±8.5 mV 且连续保持 10 个周期。更大阶跃单列压力结果。以上门槛用于方案筛选，整板验收仍须核对 AMD 供电范围和系统预算。
+
+## 2026-12-23 两相参数收束
+
+数据手册 Table 7-5 与 §8.3.12 优先于旧 Capture 参考工程属性。两相生产连接锁定为：
+
+| 项目 | U1 主机 | U2 从机 |
+|---|---|---|
+| 开关频率 | MSEL1 26.1 kΩ 到 AGND，top open，550 kHz / #18 | MSEL1 不使用，按 Table 7-5 短 PGND |
+| MSEL2 | 悬空，选择 3 ms、两相堆叠和最高电流阈值 | 短 PGND，选择从机和 180° 交错 |
+| VSEL | 17.8 kΩ 到 AGND，0.85 V 候选 | 短 PGND，从 BCX 接收主机设置 |
+| ADRSEL | 悬空，主 PMBus 地址候选 0x24 | 短 PGND |
+| GOSNS | 输出调节点地，Kelvin 返回 | 10 kΩ 到 BP1V5 |
+| PMB_CLK / PMB_DATA / SMB_ALRT / PGOOD | 按系统接口连接 | 短 PGND，不能接到主机系统总线 |
+| EN/UVLO、SYNC、VSHARE、BCX_CLK、BCX_DAT | 与 U2 形成堆叠连接 | 接主机对应信号 |
+
+P0-001 只把原始失败网表中的 U1 MSEL2 分压 `21.5 kΩ / 4.64 kΩ` 删除，以 1 MΩ 到 BP1V5 表示数据手册允许的悬空等效，并把模型中的 U2 `PHASE` 恢复为 0，让从机堆叠配置负责交错。550 kHz、270 nH、COUT-A、补偿参数和保护参数均保持不变。该用例用于隔离堆叠配置，不能把 1 MΩ 直接作为生产 BOM 器件。
+
+## Unified design baseline: 550 kHz two-phase stack
+
+The following is the single current design baseline. `target` is a design target. `assumed` is still awaiting simulation acceptance or hardware measurement.
+
+| Item | U1 master | U2 slave | Status |
+|---|---|---|---|
+| Switching frequency | MSEL1 Rbot 26.1 kΩ to AGND, Rtop open, 550 kHz / pin-strap #18 | MSEL1 is not used, connect per Table 7-5 to PGND | target |
+| MSEL2 | Floating for 3 ms, two-phase stack and 40/52 A screening limits | 0 Ω to PGND for slave, 180° interleave and 40/52 A screening limits | target |
+| VSEL | 17.8 kΩ to AGND, 0.85 V candidate | 0 Ω to PGND, receives master settings over BCX | target |
+| ADRSEL | Floating, PMBus 0x24 h candidate and SYNC auto-detect | 0 Ω to PGND | target |
+| GOSNS / VOSNS | GOSNS at the output regulation point, VOSNS Kelvin sense | GOSNS 10 kΩ to BP1V5, VOSNS floating | target |
+| BCX_CLK / BCX_DAT | Connect to U2 | Connect to U1 | target |
+| SYNC / EN / VSHARE | Interconnect to U2 | Connect to U1 | target |
+| PMB_CLK / PMB_DATA / SMB_ALRT / PGOOD | U1 only connects to system interfaces | Short to PGND, isolated from the system bus | target |
+| Inductor | 270 nH, DCR ≤1.0 mΩ target, 1.5 mΩ simulation upper bound, Isat ≥45 A | Same | assumed |
+| Output capacitors | COUT-A first choice, 1.50 mF effective and 1.5 mΩ equivalent ESR. COUT-B is a 2.20 mF alternative | Shared output | assumed |
+| Compensation | Power-on default #18, code `22 14 48 2C 84`. PSpice uses explicit equivalent parameters for diagnosis | Receives master settings over BCX | target / assumed |
+
+In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0` and explicit compensation are diagnostic model controls. The stack strap selects the 180deg interleave. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. P0-001 changes only the MSEL2 stack configuration. Compensation and magnetics remain unfrozen until it passes.

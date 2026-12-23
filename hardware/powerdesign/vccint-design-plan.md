@@ -1,4 +1,4 @@
-# VCCINT 设计计划
+﻿# VCCINT 设计计划
 
 ## 1. 设计目标
 
@@ -285,3 +285,23 @@ CORE_0V85 负载端
 - [ ] 绘制两颗 TPS546D24A 的 stack、均流、PMBus 和远端采样原理图。
 - [ ] 建立 VCCINT 主输出到六个核心电源域的分支与去耦表。
 - [ ] 根据初版损耗估算确定铜箔、过孔和散热结构的热设计输入。
+
+## 统一设计基线：550 kHz 两相堆叠
+
+以下参数为当前唯一设计基线。`target` 表示设计目标，`assumed` 表示尚未由实测或通过仿真验收的前提。
+
+| 项目 | U1 主机 | U2 从机 | 状态 |
+|---|---|---|---|
+| 开关频率 | MSEL1 Rbot 26.1 kΩ → AGND，Rtop open，550 kHz / pin-strap #18 | MSEL1 不参与配置，按 Table 7-5 接 PGND | target |
+| MSEL2 | 悬空，3 ms、two-phase stack、40/52 A 筛选阈值 | 0 Ω → PGND，slave、180° interleave、40/52 A 筛选阈值 | target |
+| VSEL | 17.8 kΩ → AGND，0.85 V 候选 | 0 Ω → PGND，从 BCX 接收主机配置 | target |
+| ADRSEL | floating，PMBus 0x24 h 候选、SYNC auto-detect | 0 Ω → PGND | target |
+| GOSNS / VOSNS | GOSNS 接输出调节点，VOSNS Kelvin 采样 | GOSNS 10 kΩ → BP1V5，VOSNS floating | target |
+| BCX_CLK / BCX_DAT | 接 U2 | 接 U1 | target |
+| SYNC / EN / VSHARE | 与 U2 互连 | 接 U1 | target |
+| PMB_CLK / PMB_DATA / SMB_ALRT / PGOOD | 仅 U1 接系统接口 | 短 PGND，不接系统总线 | target |
+| 电感 | 270 nH，DCR ≤1.0 mΩ 目标，1.5 mΩ 仿真上限，Isat ≥45 A | 同左 | assumed |
+| 输出电容 | COUT-A 首选，1.50 mF 有效值、1.5 mΩ 等效 ESR；COUT-B 为 2.20 mF 备选 | 共用输出 | assumed |
+| 补偿 | 上电默认 #18，代码 `22 14 48 2C 84`；PSpice 暂用显式等效参数 | 从 BCX 接收 | target / assumed |
+
+PSpice 模型中 U1/U2 的 `PINSTRAP=0`、`PHASE=0/180` 和显式补偿仅用于模型诊断。它们不能替代板级 MSEL1/MSEL2、BCX 和 pin-strap 行为。P0-001 只验证 MSEL2 堆叠配置，未通过前不得冻结补偿和磁件。

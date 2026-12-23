@@ -1,4 +1,4 @@
-# VCCINT First Two-Phase Stack Simulation Report
+﻿# VCCINT First Two-Phase Stack Simulation Report
 
 > [P0-000 completed. Regulation and sharing failed. The baseline below predates this run.](../vccint-pspice-simulation/vccint_pspice_simulation_report_en.md)
 
@@ -295,3 +295,23 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 |---|---|---|---|
 | v0.1 | 2026-12-20 | Engineering | established the calculated baseline, simulation cases, and preliminary report |
 | v0.2 | 2026-12-21 | Engineering | baseline changed to 550 kHz (pin-strap); calculated ripple/peak/RMS, figures F-001/F-002, configuration codes, and risk items updated |
+
+## Unified design baseline: 550 kHz two-phase stack
+
+The following is the single current design baseline. `target` is a design target. `assumed` is still awaiting simulation acceptance or hardware measurement.
+
+| Item | U1 master | U2 slave | Status |
+|---|---|---|---|
+| Switching frequency | MSEL1 Rbot 26.1 kΩ to AGND, Rtop open, 550 kHz / pin-strap #18 | MSEL1 is not used, connect per Table 7-5 to PGND | target |
+| MSEL2 | Floating for 3 ms, two-phase stack and 40/52 A screening limits | 0 Ω to PGND for slave, 180° interleave and 40/52 A screening limits | target |
+| VSEL | 17.8 kΩ to AGND, 0.85 V candidate | 0 Ω to PGND, receives master settings over BCX | target |
+| ADRSEL | Floating, PMBus 0x24 h candidate and SYNC auto-detect | 0 Ω to PGND | target |
+| GOSNS / VOSNS | GOSNS at the output regulation point, VOSNS Kelvin sense | GOSNS 10 kΩ to BP1V5, VOSNS floating | target |
+| BCX_CLK / BCX_DAT | Connect to U2 | Connect to U1 | target |
+| SYNC / EN / VSHARE | Interconnect to U2 | Connect to U1 | target |
+| PMB_CLK / PMB_DATA / SMB_ALRT / PGOOD | U1 only connects to system interfaces | Short to PGND, isolated from the system bus | target |
+| Inductor | 270 nH, DCR ≤1.0 mΩ target, 1.5 mΩ simulation upper bound, Isat ≥45 A | Same | assumed |
+| Output capacitors | COUT-A first choice, 1.50 mF effective and 1.5 mΩ equivalent ESR. COUT-B is a 2.20 mF alternative | Shared output | assumed |
+| Compensation | Power-on default #18, code `22 14 48 2C 84`. PSpice uses explicit equivalent parameters for diagnosis | Receives master settings over BCX | target / assumed |
+
+In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0/180` and explicit compensation are diagnostic model controls. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. P0-001 changes only the MSEL2 stack configuration. Compensation and magnetics remain unfrozen until it passes.

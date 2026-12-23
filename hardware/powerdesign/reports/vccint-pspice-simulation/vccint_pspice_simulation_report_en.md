@@ -1,4 +1,4 @@
-# VCCINT Two-Phase Steady-State PSpice Simulation Report
+﻿# VCCINT Two-Phase Steady-State PSpice Simulation Report
 
 | Field | Content |
 |---|---|
@@ -93,3 +93,31 @@ v1.0 · 2026-12-23 · Copilot · P0-000 / T-001 / F-001
 
 The original P0-000 run remains preserved. The diagnostic matrix is in [vccint_single_variable_diagnostic_matrix.md](vccint_single_variable_diagnostic_matrix.md). Dynamic reruns are pending because the existing PSpice SimSrvr instance is held by the open Capture session. No process was terminated and no original output was overwritten.
 
+
+## Datasheet-constrained two-phase closure
+
+TI Table 7-5 and Section 8.3.12 identify the highest-priority correction. In a two-phase stack, U1 MSEL2 must be floating and U2 MSEL2 must be shorted to PGND. The failed netlist still used the old reference-project U1 MSEL2 divider of `21.5 kΩ / 4.64 kΩ`, so it cannot represent the intended production two-phase configuration. That setting changes STACK_CONFIG, soft-start and overcurrent thresholds and can reasonably explain why the slave did not carry output current.
+
+The 550 kHz target remains fixed. U1 keeps the `26.1 kΩ` MSEL1 resistor to AGND with the top resistor open for pin-strap #18. U2 MSEL1 is unused. P0-001 changes only the MSEL2 stack configuration and keeps 270 nH, COUT-A, the current parameterized compensation and protection settings unchanged. If P0-001 restores sharing, compensation will be checked separately. If it fails, the next test restores only the TI reference compensation. Inductance and capacitance must not be changed in the same run.
+
+The P0-001 netlist is [diagnostics/P0-001_datasheet_stack.cir](diagnostics/P0-001_datasheet_stack.cir).
+
+## Unified design baseline: 550 kHz two-phase stack
+
+The following is the single current design baseline. `target` is a design target. `assumed` is still awaiting simulation acceptance or hardware measurement.
+
+| Item | U1 master | U2 slave | Status |
+|---|---|---|---|
+| Switching frequency | MSEL1 Rbot 26.1 kΩ to AGND, Rtop open, 550 kHz / pin-strap #18 | MSEL1 is not used, connect per Table 7-5 to PGND | target |
+| MSEL2 | Floating for 3 ms, two-phase stack and 40/52 A screening limits | 0 Ω to PGND for slave, 180° interleave and 40/52 A screening limits | target |
+| VSEL | 17.8 kΩ to AGND, 0.85 V candidate | 0 Ω to PGND, receives master settings over BCX | target |
+| ADRSEL | Floating, PMBus 0x24 h candidate and SYNC auto-detect | 0 Ω to PGND | target |
+| GOSNS / VOSNS | GOSNS at the output regulation point, VOSNS Kelvin sense | GOSNS 10 kΩ to BP1V5, VOSNS floating | target |
+| BCX_CLK / BCX_DAT | Connect to U2 | Connect to U1 | target |
+| SYNC / EN / VSHARE | Interconnect to U2 | Connect to U1 | target |
+| PMB_CLK / PMB_DATA / SMB_ALRT / PGOOD | U1 only connects to system interfaces | Short to PGND, isolated from the system bus | target |
+| Inductor | 270 nH, DCR ≤1.0 mΩ target, 1.5 mΩ simulation upper bound, Isat ≥45 A | Same | assumed |
+| Output capacitors | COUT-A first choice, 1.50 mF effective and 1.5 mΩ equivalent ESR. COUT-B is a 2.20 mF alternative | Shared output | assumed |
+| Compensation | Power-on default #18, code `22 14 48 2C 84`. PSpice uses explicit equivalent parameters for diagnosis | Receives master settings over BCX | target / assumed |
+
+In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0/180` and explicit compensation are diagnostic model controls. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. P0-001 changes only the MSEL2 stack configuration. Compensation and magnetics remain unfrozen until it passes.

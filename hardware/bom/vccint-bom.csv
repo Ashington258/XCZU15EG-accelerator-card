@@ -1,5 +1,5 @@
 ﻿Item,Designator,Qty,Value_or_Part,Rating_Requirement,Footprint,Status,Notes
-1,"U1, U2",2,TPS546D24ARVFR,"2.95-16V PVIN, 2.95-18V AVIN, 40A/phase","LQFN-CLIP RVF (RVF0040A), 5.0x7.0mm, 40-pin, 0.5mm pitch, exposed pad 3.3x5.3mm",fixed,"2-phase stack: U1 master (PHASE 0), U2 slave (180deg)"
+1,"U1, U2",2,TPS546D24ARVFR,"2.95-16V PVIN, 2.95-18V AVIN, 40A/phase","LQFN-CLIP RVF (RVF0040A), 5.0x7.0mm, 40-pin, 0.5mm pitch, exposed pad 3.3x5.3mm",fixed,"2-phase stack: U1 master, U2 slave; 180deg interleave is selected by U2 MSEL2 stack strap"
 2,"L1, L2",2,0.27uH +/-20%,"Isat >= 45A, Irms >= 35A, DCR <= 1.5mOhm","Shielded molded power inductor, approx 10x10mm, 2 pads",proposed / part TBD,"At 550kHz/0.27uH: per-phase ripple 5.32App, peak 32.66A, RMS 30.04A; verify DC-bias curve, saturation and temperature rise; match both phases"
 3,C101-C108,8,22uF 25V X7R,>=1.5x 13.2V; effective >= 11uF at 12V each,1210 (3225 metric),proposed,4 per phase PVIN; ~97uF effective total -> ~88mV Vin ripple at 60A (550kHz); verify DC-bias derating; can evaluate 6 pcs later
 4,C109-C112,4,10nF 50V X7R,>=1.5x 13.2V,0402,proposed,2 per phase; close to PVIN/PGND pins
@@ -19,8 +19,8 @@
 18,"C130, C131",2,33pF 50V C0G,50V,0402,fixed,"VSHARE bypass to AGND, one per device"
 19,R110,1,26.1kOhm +/-1%,1%,0402,fixed,"U1 MSEL1 to AGND, top open: 550kHz / comp config #18 (current design baseline, no PMBus needed at boot)"
 20,R111,1,17.8kOhm +/-1%,1%,0402,fixed,"U1 VSEL to AGND, top open: VOUT range 0.50-1.25V, VOUT_COMMAND 0.85V"
-21,R112,1,0 Ohm,,0402,fixed,"U2 MSEL2 to AGND: device 1, 2-phase, OC 40/52A"
-22,R113-R115,3,0 Ohm,,0402,proposed,U2 VSEL/ADRSEL/MSEL1 to PGND per Table 7-5; DNP option to leave open per Figure 8-11
+21,R112,1,0 Ohm,,0402,fixed,"U2 MSEL2 to PGND thermal pad: slave, 2-phase, OC 40/52A, 180deg interleave"
+22,R113-R115,3,0 Ohm,,0402,proposed,U2 VSEL/ADRSEL/MSEL1 fixed to PGND per Table 7-5; do not populate DNP option
 23,R116,1,10.0kOhm +/-1%,1%,0402,fixed,U1 PGD/RST_B pull-up to VDD5_U1
 24,R117-R119,3,4.7kOhm +/-1%,1%,0402,proposed,PMBus SDA/SCL/SMB_ALRT pull-ups to 3.3V (confirm host voltage)
 25,C132,1,0.1uF 25V X7R,25V,0402,optional,EN/UVLO noise filter to AGND

@@ -68,7 +68,7 @@ U2,25,PVIN,PVIN_12V,per-phase bypass
 U2,26,AVIN,AVIN_U2,R_AVIN 10R from PVIN_12V; C_AVIN 1uF to AGND
 U2,27,EN/UVLO,VCCINT_EN,tie to U1 pin 27
 U2,28,VDD5,VDD5_U2,C_VDD5 4.7uF to PGND
-U2,29,MSEL2,MSEL2_U2,"R_MSEL2_U2 0R to AGND: Device 1, 2-phase, OC 40/52A"
+U2,29,MSEL2,MSEL2_U2,"R_MSEL2_U2 0R to PGND thermal pad: slave, 2-phase, OC 40/52A, 180deg interleave"
 U2,30,VSEL,PGND,slave unused; tie PGND per Table 7-5 (Figure 8-11 open)
 U2,31,ADRSEL,PGND,slave unused; tie PGND per Table 7-5
 U2,32,MSEL1,PGND,slave unused; tie PGND per Table 7-5

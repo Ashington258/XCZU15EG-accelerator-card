@@ -69,6 +69,17 @@ Project Outputs for */
 *.1OP
 *.mif
 *_sch.prp
+# Capture/PSpice 自动备份、波形显示状态与模型签名缓存
+*.DBK
+*.mrk
+*.prb
+*.LIBsig
+*.liberrorLog
+# PSpice 诊断目录：仅保留 P0-001 输入与运行脚本，本机模型库副本和仿真输出不入库
+hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/*
+!hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/P0-001_datasheet_stack.cir
+!hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/P0-001_datasheet_stack.net
+!hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/run_p0_001.ps1
 # Capture 运行生成的网表、仿真输出与波形（需归档时另行复制到结果目录）
 hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.net
 hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.cir

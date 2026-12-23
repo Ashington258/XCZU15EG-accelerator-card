@@ -1,4 +1,4 @@
-# VCCINT 两相稳态 PSpice 仿真核对报告
+﻿# VCCINT 两相稳态 PSpice 仿真核对报告
 
 | 字段 | 内容 |
 |---|---|
@@ -93,3 +93,31 @@ v1.0 · 2026-12-23 · Copilot · P0-000 / T-001 / F-001
 
 P0-000 ????????????? [vccint_single_variable_diagnostic_matrix.md](vccint_single_variable_diagnostic_matrix.md)?????????? Capture ???? PSpice SimSrvr ???,?????,?????????
 
+
+## 数据手册约束下的两相收束判断
+
+数据手册 Table 7-5 和 §8.3.12 已经明确了当前最重要的修正。两相堆叠时，U1 的 MSEL2 必须悬空，U2 的 MSEL2 必须短接 PGND。当前失败网表仍然使用旧参考工程的 U1 MSEL2 分压 `21.5 kΩ / 4.64 kΩ`，所以它不能作为正确的两相生产配置。该接法会改变 STACK_CONFIG、软启动和过流阈值，能够合理解释从机没有承担输出电流。
+
+550 kHz 保持不变。MSEL1 仍采用 U1 `26.1 kΩ` 到 AGND、top open 的 pin-strap #18。U2 的 MSEL1 不使用。第一修正版 P0-001 只修正 MSEL2 堆叠配置，保持 270 nH、COUT-A、当前参数化补偿和保护参数不变。若 P0-001 恢复均流，再单独验证补偿。若仍失败，下一步只恢复 TI 参考补偿，不能同时改变电感和电容。
+
+P0-001 网表见 [diagnostics/P0-001_datasheet_stack.cir](diagnostics/P0-001_datasheet_stack.cir)。
+
+## 统一设计基线：550 kHz 两相堆叠
+
+以下参数为当前唯一设计基线。`target` 表示设计目标，`assumed` 表示尚未由实测或通过仿真验收的前提。
+
+| 项目 | U1 主机 | U2 从机 | 状态 |
+|---|---|---|---|
+| 开关频率 | MSEL1 Rbot 26.1 kΩ → AGND，Rtop open，550 kHz / pin-strap #18 | MSEL1 不参与配置，按 Table 7-5 接 PGND | target |
+| MSEL2 | 悬空，3 ms、two-phase stack、40/52 A 筛选阈值 | 0 Ω → PGND，slave、180° interleave、40/52 A 筛选阈值 | target |
+| VSEL | 17.8 kΩ → AGND，0.85 V 候选 | 0 Ω → PGND，从 BCX 接收主机配置 | target |
+| ADRSEL | floating，PMBus 0x24 h 候选、SYNC auto-detect | 0 Ω → PGND | target |
+| GOSNS / VOSNS | GOSNS 接输出调节点，VOSNS Kelvin 采样 | GOSNS 10 kΩ → BP1V5，VOSNS floating | target |
+| BCX_CLK / BCX_DAT | 接 U2 | 接 U1 | target |
+| SYNC / EN / VSHARE | 与 U2 互连 | 接 U1 | target |
+| PMB_CLK / PMB_DATA / SMB_ALRT / PGOOD | 仅 U1 接系统接口 | 短 PGND，不接系统总线 | target |
+| 电感 | 270 nH，DCR ≤1.0 mΩ 目标，1.5 mΩ 仿真上限，Isat ≥45 A | 同左 | assumed |
+| 输出电容 | COUT-A 首选，1.50 mF 有效值、1.5 mΩ 等效 ESR；COUT-B 为 2.20 mF 备选 | 共用输出 | assumed |
+| 补偿 | 上电默认 #18，代码 `22 14 48 2C 84`；PSpice 暂用显式等效参数 | 从 BCX 接收 | target / assumed |
+
+PSpice 模型中 U1/U2 的 `PINSTRAP=0`、`PHASE=0/180` 和显式补偿仅用于模型诊断。它们不能替代板级 MSEL1/MSEL2、BCX 和 pin-strap 行为。P0-001 只验证 MSEL2 堆叠配置，未通过前不得冻结补偿和磁件。
