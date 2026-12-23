@@ -58,6 +58,21 @@ Project Outputs for */
 *.bak
 ~$*
 
+# ---- PSpice / Capture 运行时产物 ----
+*.DSNlck
+*.OLBlck
+*_pspmetadata.db
+*.ind
+*.als
+*.1OP
+*.mif
+*_sch.prp
+# Capture 运行生成的网表、仿真输出与波形（需归档时另行复制到结果目录）
+hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.net
+hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.cir
+hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.out
+hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.dat
+
 # ---- 第三方参考设计资料（本地保留，不推送）----
 hardware/powerdesign/resource/reference-designs/HW_F25_9EG_15EG/
 hardware/powerdesign/resource/reference-designs/open-source-netlist/
