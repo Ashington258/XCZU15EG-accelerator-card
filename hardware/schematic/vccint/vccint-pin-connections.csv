@@ -1,7 +1,7 @@
 ﻿RefDes,Pin,PinName,Net,Component_or_Note
 U1,1,PGD/RST_B,VCCINT_PGOD,R_PGOD 10.0k to VDD5_U1; open-drain PG to system
-U1,2,PMB_DATA,PMBUS_DATA,4.7k pull-up to 3.3V; shared with U2
-U1,3,PMB_CLK,PMBUS_CLK,4.7k pull-up to 3.3V; shared with U2
+U1,2,PMB_DATA,PMBUS_DATA,4.7k pull-up to 3.3V; master only
+U1,3,PMB_CLK,PMBUS_CLK,4.7k pull-up to 3.3V; master only
 U1,4,BP1V5,BP1V5_U1,C_BP1V5 2.2uF to DRTN_U1
 U1,5,DRTN,DRTN_U1,C_BP1V5 return only; DO NOT connect to AGND or PGND
 U1,6,SMB_ALRT,SMB_ALERT,4.7k pull-up to 3.3V
@@ -41,11 +41,11 @@ U1,39,BCX_CLK,BCX_CLK,to U2 pin 39
 U1,40,BCX_DAT,BCX_DAT,to U2 pin 40
 U1,41,Thermal pad,PGND,solder to PCB thermal pad; thermal via array
 U2,1,PGD/RST_B,PGND,tie to PGND per Table 7-5 (Figure 8-11 leaves open)
-U2,2,PMB_DATA,PMBUS_DATA,shared with U1 (Figure 8-11); optional tie PGND per Table 7-5
-U2,3,PMB_CLK,PMBUS_CLK,shared with U1
+U2,2,PMB_DATA,PGND,Table 7-5 slave only; isolate from master bus
+U2,3,PMB_CLK,PGND,Table 7-5 slave only; isolate from master bus
 U2,4,BP1V5,BP1V5_U2,C_BP1V5 2.2uF to DRTN_U2
 U2,5,DRTN,DRTN_U2,C_BP1V5 return only; DO NOT connect to AGND or PGND
-U2,6,SMB_ALRT,SMB_ALERT,shared with U1
+U2,6,SMB_ALRT,PGND,Table 7-5 slave only; isolate from master bus
 U2,7,BOOT,BOOT_U2,R_BOOT 0R + C_BOOT 0.1uF to SW_U2
 U2,8,SW,SW_U2,"tie pins 8-12; connect to L2, C_BOOT, snubber"
 U2,9,SW,SW_U2,tie pins 8-12

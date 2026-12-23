@@ -8,6 +8,8 @@
 | 计算依据 | TI `sluc686a` / `slurb01`（已修正并重算，见 [calculator-results/vccint-calculator-results.md](calculator-results/vccint-calculator-results.md)） |
 | 状态 | preliminary：外部参数、引脚连接、封装和 BOM 结构已给出；器件最终料号、PMBus 阈值和瞬态限值仍待确认 |
 
+> **P0-000 未通过**。见[实跑报告](reports/vccint-pspice-simulation/vccint_pspice_simulation_report_zh.md)。550 kHz 和 #18 是上电设计目标，稳压、均流及无主控冷启动仍待验证。
+
 ## 1. 先回答：TI 计算器到底给了什么
 
 | 项目 | TI `sluc686a` / `slurb01` 是否给出 | 说明 |
@@ -87,7 +89,7 @@
 | R_MSEL2_U2 | U2 pin 29 (MSEL2) → AGND | 0 Ω | 0402 | 从机：Device 1, 2-phase，OC 40/52 A（数据手册 Table 7-16） |
 | R_UNUSED_U2 | U2 pin 30/31/32 → PGND | 0 Ω ×3（或按 Figure 8-11 悬空） | 0402 | 数据手册 Table 7-5 建议从机 VSEL/ADRSEL/MSEL1 短接到 PGND；Figure 8-11 为悬空。建议按 Table 7-5 接地并保留 DNP 选项 |
 | R_PGOD | VDD5_U1 → U1 pin 1 (PGD/RST_B) | 10.0 kΩ ±1% | 0402 | 开漏 PGOOD 上拉到 VDD5（5 V，≤5.5 V max），网络输出到系统 PG |
-| R_PMB_DATA / R_PMB_CLK | PMBUS_DATA / PMBUS_CLK → 3.3 V | 4.7 kΩ ±1% | 0402 | 上拉电压按主控电平确认；主/从共用总线 |
+| R_PMB_DATA / R_PMB_CLK | PMBUS_DATA / PMBUS_CLK → 3.3 V | 4.7 kΩ ±1% | 0402 | 上拉电压按主控电平确认；仅 U1 接系统总线 |
 | R_SMB_ALRT | SMB_ALERT → 3.3 V | 4.7 kΩ ±1% | 0402 | 可选告警，按系统需要 |
 | C_EN | VCCINT_EN → AGND | 0.1 µF（可选） | 0402 | 滤除 EN 毛刺 |
 | R_EN_TOP / R_EN_BOT（可选 UVLO） | PVIN_12V → VCCINT_EN → AGND | 8.45 kΩ / 931 Ω ±1% | 0402 | 仅当没有系统 EN 控制时使用：$V_{ON} \approx 10.58$ V，$V_{OFF} \approx 9.78$ V（N=2，$I_{ENHYS}=5.5\,\mu A$ 按数据手册复核） |
@@ -110,8 +112,8 @@
 | Pin | 名称 | 网络 | 外围/说明 |
 |---:|---|---|---|
 | 1 | PGD/RST_B | `VCCINT_PGOD` | R_PGOD 10.0 kΩ 上拉到 VDD5_U1；开漏输出到系统 PG |
-| 2 | PMB_DATA | `PMBUS_DATA` | 4.7 kΩ 上拉到 3.3 V，与 U2 共线 |
-| 3 | PMB_CLK | `PMBUS_CLK` | 4.7 kΩ 上拉到 3.3 V，与 U2 共线 |
+| 2 | PMB_DATA | `PMBUS_DATA` | 4.7 kΩ 上拉到 3.3 V，仅 U1 |
+| 3 | PMB_CLK | `PMBUS_CLK` | 4.7 kΩ 上拉到 3.3 V，仅 U1 |
 | 4 | BP1V5 | `BP1V5_U1` | C_BP1V5 2.2 µF → DRTN_U1 |
 | 5 | DRTN | `DRTN_U1` | 仅接 C_BP1V5 的回流端；**不得接 AGND/PGND** |
 | 6 | SMB_ALRT | `SMB_ALERT` | 4.7 kΩ 上拉到 3.3 V |
@@ -141,11 +143,11 @@
 | Pin | 名称 | 网络 | 外围/说明 |
 |---:|---|---|---|
 | 1 | PGD/RST_B | `PGND`（或 NC） | 数据手册 Table 7-5：从机短接到 PGND；Figure 8-11 悬空 |
-| 2 | PMB_DATA | `PMBUS_DATA` | 与 U1 共线（Figure 8-11）；若需总线隔离可按 Table 7-5 短接 PGND |
-| 3 | PMB_CLK | `PMBUS_CLK` | 与 U1 共线 |
+| 2 | PMB_DATA | `PGND` | 从机按 Table 7-5 接本地散热焊盘，隔离系统总线 |
+| 3 | PMB_CLK | `PGND` | 从机按 Table 7-5 接本地散热焊盘，隔离系统总线 |
 | 4 | BP1V5 | `BP1V5_U2` | C_BP1V5 2.2 µF → DRTN_U2 |
 | 5 | DRTN | `DRTN_U2` | 仅接 C_BP1V5 回流端 |
-| 6 | SMB_ALRT | `SMB_ALERT` | 与 U1 共线（可选） |
+| 6 | SMB_ALRT | `PGND` | 从机按 Table 7-5 接本地散热焊盘，隔离系统总线 |
 | 7 | BOOT | `BOOT_U2` | R_BOOT 0 Ω + C_BOOT 0.1 µF → `SW_U2` |
 | 8–12 | SW | `SW_U2` | 5 脚并接 → L2、C_BOOT、吸收网络 |
 | 13–20 | PGND | `PGND` | 与散热焊盘直接连接 |
