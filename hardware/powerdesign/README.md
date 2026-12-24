@@ -1,5 +1,25 @@
 # 电源设计（Power Design）
 
+## VCCINT 仿真入口
+
+| Capture 工程 | 稳态工况 | 用途 |
+|---|---|---|
+| [TI 官方例程](sim/ti-reference/TPS546D24A_TRANS.opj) | 12 V → 0.8 V，40 A | SLUM708 原始 DSN，历史稳态运行已完成，保留作对照 |
+| [VCCINT 自研工程](sim/vccint/TPS546D24A_TRANS.opj) | 12 V → 0.85 V，17 mΩ，标称 50 A | 日常修改与仿真，550 kHz/相，270 nH/相，COUT-A。最近一次初始偏置点未收敛 |
+
+在 PSpice for TI 23.1 中使用 **File → Open → Project**，按上表选目录。两个工程保留同名 OPJ 和 DSN，一次只打开一个。确认根原理图为 `Steady_State_2Phase`，活动配置为 `Steady_State_2Phase-Buck_steady`，执行 **PSpice → Run**。启动分析另选 `Startup_2phase-STARTUP` 并切换根原理图。
+
+稳态输出在各自工程的 `TPS546D24A_TRANS-PSpiceFiles/Steady_State_2Phase/Buck_steady/`。检查本次 OUT 无错误、有 `JOB CONCLUDED`，并确认 DAT 可以读取目标时间段的波形。自研工程生成 NET 后可运行 [check_netlist.ps1](sim/vccint/check_netlist.ps1) 检查参数。
+
+[历史结果与报告](reports/vccint-pspice-simulation/) 独立于工程。该报告下的原始波形 `raw/ti-reference/`、`raw/p0-000/` 和原始 TI 发布包 `resource/archives/slum708.zip` 仅保存在本机，不随 Git 同步。
+
+## 2026-12-24 工作记录
+
+- 将 TI SLUM708 和自研工程统一到 `sim/`，保留各自的稳态与启动配置。清理重复工程和独立诊断入口，修正官方配置的网表文件名。旧目录已在本机仓库外归档，166 个文件逐一通过 SHA-256 校验。
+- 现场处理打印机进程干扰后，PSpice 已能启动并读入电路。自研稳态分析仍在初始偏置点中断，尚无有效的新波形。迁移后已核对工程引用和迁移前生成的自研 NET，尚未重新求解。
+- 相对 [P0-000 网表](reports/vccint-pspice-simulation/att_002_capture.net)，自研工程将 U1 MSEL2 悬空、U2 MSEL1 接地，模型保留 `PINSTRAP=0` 和 `PHASE=0/180`。这两处引脚变化尚不能解释此前的均流异常。
+- 下次先验证偏置点收敛，单独试验 `PTRANABSTOL=1e-5` 和 `PTRANVNTOL=1e-4` 这组伪瞬态判据。稳态配置仍保留原值。求解完成后再检查 VOUT、两相电感电流和 PGOOD。
+
 ## 方案概要
 
 - [XCZU15EG 电源域配置结论](xczu15eg-power-domain-conclusion.md)

@@ -113,7 +113,7 @@ $$I_{L,RMS}=\sqrt{I_{phase}^2+\frac{\Delta I_L^2}{12}}$$
 
 [开关校核网表](data/vccint_interleaved_check.cir) 使用理想 550 kHz、180° 交错 PWM，边沿 1 ns，每相 270 nH、DCR 1.5 mΩ，整组 ESR 1.5 mΩ，电阻负载。占空比预先补偿绕组压降，因此均值 0.85 V 由输入设定，每相纹波也高于零 DCR 计算值 5.32 A。两组电容在相同 ESR 下的稳态纹波接近，需结合负载阶跃选型。交错时序和两相对称性均为模型输入，不能据此验收控制器或均流。
 
-在 `data` 目录执行 `ngspice -b vccint_interleaved_check.cir`，按末 20 个完整周期统计[测量结果](data/vccint_interleaved_check.txt)。最大步长从 2 ns 收紧到 0.5 ns 后，输出纹波变化不超过 0.071 mV。独立的 [PSpice P0-000 工况](pspice/P0-000.cir) 尚未确认求解输出。
+在 `data` 目录执行 `ngspice -b vccint_interleaved_check.cir`，按末 20 个完整周期统计[测量结果](data/vccint_interleaved_check.txt)。最大步长从 2 ns 收紧到 0.5 ns 后，输出纹波变化不超过 0.071 mV。[P0-000 历史网表](../vccint-pspice-simulation/att_002_capture.net) 已归档。
 
 ### Calculated 结果
 
@@ -240,7 +240,7 @@ $$I_{L,RMS}=\sqrt{I_{phase}^2+\frac{\Delta I_L^2}{12}}$$
 
 ## 复现步骤
 
-1. 在可运行 TI PSpice 的环境中打开 `resource/TPS546D24A/simulation/slum708/TPS546D24A_PSPICE_2PHASE_TRANS/TPS546D24A_TRANS.OPJ`。
+1. 在可运行 TI PSpice 的环境中打开 [VCCINT](../../sim/vccint/TPS546D24A_TRANS.opj)。
 2. 确认模型库 `TPS546D24A_TRANS.LIB` 和器件库 `TPS546D24ARVF_TRANS.OLB` 已正确关联。
 3. 将两相参数设为 550 kHz、每相 0.27 µH、总输出目标 0.85 V（PSpice 模型 `PINSTRAP=0`，`FREQUENCY=550K`，补偿参数见第 9 节映射表）。
 4. 设置输入 12 V，并明确仿真温度、输入容差和负载阶跃参数。
@@ -256,7 +256,7 @@ $$I_{L,RMS}=\sqrt{I_{phase}^2+\frac{\Delta I_L^2}{12}}$$
 
 - [VCCINT 第一轮设计输入冻结表](../../vccint-design-inputs.md)
 - [VCCINT 外部电路与原理图设计包](../../vccint-schematic-design-package.md)
-- [VCCINT 两相 Capture 工程（0.85 V，50 A，待运行）](pspice/TPS546D24A_TRANS.opj)
+- [VCCINT 两相 Capture 工程（0.85 V，50 A）](../../sim/vccint/TPS546D24A_TRANS.opj)
 - [VCCINT PSpice 仿真计划与操作步骤](pspice-simulation-plan.md)
 - [PSpice 工况矩阵](data/pspice_case_matrix.csv)
 - [VCCINT BOM](../../../bom/vccint-bom.csv)
@@ -276,7 +276,7 @@ $$I_{L,RMS}=\sqrt{I_{phase}^2+\frac{\Delta I_L^2}{12}}$$
 - [F-001 PNG](figures/F-001_inductor_ripple_baseline.png)
 - [F-002 PDF](figures/F-002_ripple_ratio_60A.pdf)
 - [F-002 PNG](figures/F-002_ripple_ratio_60A.png)
-- [TPS546D24A 仿真工程](../../resource/TPS546D24A/simulation/slum708/TPS546D24A_PSPICE_2PHASE_TRANS/TPS546D24A_TRANS.OPJ)
+- [TPS546D24A 仿真工程](../../sim/ti-reference/TPS546D24A_TRANS.opj)
 
 ## 假设与 TBD
 
@@ -314,4 +314,4 @@ $$I_{L,RMS}=\sqrt{I_{phase}^2+\frac{\Delta I_L^2}{12}}$$
 | 输出电容 | COUT-A 首选，1.50 mF 有效值、1.5 mΩ 等效 ESR；COUT-B 为 2.20 mF 备选 | 共用输出 | assumed |
 | 补偿 | 上电默认 #18，代码 `22 14 48 2C 84`；PSpice 暂用显式等效参数 | 从 BCX 接收 | target / assumed |
 
-PSpice 模型中 U1/U2 的 `PINSTRAP=0`、`PHASE=0/180` 和显式补偿仅用于模型诊断。它们不能替代板级 MSEL1/MSEL2、BCX 和 pin-strap 行为。P0-001 只验证 MSEL2 堆叠配置，未通过前不得冻结补偿和磁件。
+PSpice 模型中 U1/U2 的 `PINSTRAP=0`、`PHASE=0/180` 和显式补偿仅用于模型诊断。它们不能替代板级 MSEL1/MSEL2、BCX 和 pin-strap 行为。当前自研工程同时改变 U1 MSEL2 和 U2 MSEL1，未通过前不得冻结补偿和磁件。

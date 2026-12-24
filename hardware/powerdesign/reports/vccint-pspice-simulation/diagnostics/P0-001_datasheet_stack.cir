@@ -1,9 +1,0 @@
-.title P0-001_datasheet_stack
-.lib "C:\File\project\XCZU15EG-accelerator-card\hardware\powerdesign\reports\vccint-first-simulation\pspice\TPS546D24A_TRANS.LIB"
-.lib "C:\cds_spb_home\cdssetup\pspTILibDir\nom_pspti.lib"
-.lib "C:\Cadence\PSpiceTI\tools\pspice\Library\nom.lib"
-.options ADVCONV FILEMODELSEARCH ABSTOL=1n ITL1=500 ITL2=50 ITL4=40
-.tran 0 300u 200u 15n
-.probe64 V(VOUT) V(SW) V(SW_P2) V(PGOOD) V(PGOOD_P2) V(VSHARE) V(PVIN) I(X_L1) I(X_L2) I(Rload)
-.inc "P0-001_datasheet_stack.net"
-.end

@@ -75,27 +75,18 @@ Project Outputs for */
 *.prb
 *.LIBsig
 *.liberrorLog
-# Capture 自动保存的工程预览截图不入库
-hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS.png
-# PSpice 诊断目录：仅保留 P0-001 输入与运行脚本，本机模型库副本和仿真输出不入库
-hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/*
-!hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/P0-001_datasheet_stack.cir
-!hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/P0-001_datasheet_stack.net
-!hardware/powerdesign/reports/vccint-pspice-simulation/diagnostics/run_p0_001.ps1
-# Capture 运行生成的网表、仿真输出与波形（需归档时另行复制到结果目录）
-hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.net
-hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.cir
-hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.out
-hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.dat
-hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.json
-hardware/powerdesign/reports/vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/**/*.csd
-# standardized 工程工作副本内的 PSpice 运行生成物（本地保留，不入库）
-hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.net
-hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.cir
-hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.out
-hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.dat
-hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.json
-hardware/powerdesign/reports/vccint-first-simulation/pspice/standardized/**/*-PSpiceFiles/**/*.csd
+# Capture 工程保留探针配置，忽略运行输出和本机历史波形
+!hardware/powerdesign/sim/**/*-PSpiceFiles/**/*.mrk
+!hardware/powerdesign/sim/**/*-PSpiceFiles/**/*.prb
+hardware/powerdesign/sim/*/TPS546D24A_TRANS.png
+hardware/powerdesign/sim/**/*-PSpiceFiles/**/*.net
+hardware/powerdesign/sim/**/*-PSpiceFiles/**/*.cir
+hardware/powerdesign/sim/**/*-PSpiceFiles/**/*.out
+hardware/powerdesign/sim/**/*-PSpiceFiles/**/*.out.*
+hardware/powerdesign/sim/**/*-PSpiceFiles/**/*.dat
+hardware/powerdesign/sim/**/*-PSpiceFiles/**/*.json
+hardware/powerdesign/sim/**/*-PSpiceFiles/**/*.csd
+hardware/powerdesign/reports/vccint-pspice-simulation/raw/
 
 # ---- 第三方参考设计资料（本地保留，不推送）----
 hardware/powerdesign/resource/reference-designs/HW_F25_9EG_15EG/

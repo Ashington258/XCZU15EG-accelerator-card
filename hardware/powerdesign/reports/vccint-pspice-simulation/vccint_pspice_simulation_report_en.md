@@ -66,11 +66,11 @@ Decode double samples from named DAT columns and linked blocks. W=200–300 µs 
 
 ## Reproduction steps
 
-1. Open the [Capture project](../vccint-first-simulation/pspice/TPS546D24A_TRANS.opj), set Steady_State_2Phase as root and Buck_steady as active, then PSpice → Run. Archive DAT before rerunning.
+1. Review the [archived netlist](att_002_capture.net) and `raw/p0-000/Buck_steady.dat` for P0-000. The [current project](../../sim/vccint/TPS546D24A_TRANS.opj) has different pin connections.
 2. Run below from the report directory. Replay uses CSV. Add --extract only for the original DAT hash. Use Python 3.12.16, NumPy 2.5.5, Matplotlib 3.11.2 and the local style helper.
 
 ~~~powershell
-powershell -File ..\vccint-first-simulation\pspice\check_netlist.ps1 -Netlist .\att_002_capture.net
+powershell -File ..\..\sim\vccint\check_netlist.ps1 -Netlist .\att_002_capture.net
 python .\vccint_pspice_simulation_plots.py
 ~~~
 
@@ -96,11 +96,7 @@ The original P0-000 run remains preserved. The diagnostic matrix is in [vccint_s
 
 ## Datasheet-constrained two-phase closure
 
-TI Table 7-5 and Section 8.3.12 identify the highest-priority correction. In a two-phase stack, U1 MSEL2 must be floating and U2 MSEL2 must be shorted to PGND. The failed netlist still used the old reference-project U1 MSEL2 divider of `21.5 kΩ / 4.64 kΩ`, so it cannot represent the intended production two-phase configuration. That setting changes STACK_CONFIG, soft-start and overcurrent thresholds and can reasonably explain why the slave did not carry output current.
-
-The 550 kHz target remains fixed. U1 keeps the `26.1 kΩ` MSEL1 resistor to AGND with the top resistor open for pin-strap #18. U2 MSEL1 is unused. P0-001 changes only the MSEL2 stack configuration and keeps 270 nH, COUT-A, the current parameterized compensation and protection settings unchanged. If P0-001 restores sharing, compensation will be checked separately. If it fails, the next test restores only the TI reference compensation. Inductance and capacitance must not be changed in the same run.
-
-The P0-001 netlist is [diagnostics/P0-001_datasheet_stack.cir](diagnostics/P0-001_datasheet_stack.cir).
+The [VCCINT project](../../sim/vccint/TPS546D24A_TRANS.opj) floats U1 MSEL2 and grounds U2 MSEL1 relative to P0-000. PHASE remains 0/180. The TI reference also used the divider, so the cause of the sharing failure remains open.
 
 ## Unified design baseline: 550 kHz two-phase stack
 
@@ -120,4 +116,4 @@ The following is the single current design baseline. `target` is a design target
 | Output capacitors | COUT-A first choice, 1.50 mF effective and 1.5 mΩ equivalent ESR. COUT-B is a 2.20 mF alternative | Shared output | assumed |
 | Compensation | Power-on default #18, code `22 14 48 2C 84`. PSpice uses explicit equivalent parameters for diagnosis | Receives master settings over BCX | target / assumed |
 
-In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0/180` and explicit compensation are diagnostic model controls. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. P0-001 changes only the MSEL2 stack configuration. Compensation and magnetics remain unfrozen until it passes.
+In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0/180` and explicit compensation are diagnostic model controls. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. The current VCCINT project changes both U1 MSEL2 and U2 MSEL1. Compensation and magnetics remain unfrozen until it passes.

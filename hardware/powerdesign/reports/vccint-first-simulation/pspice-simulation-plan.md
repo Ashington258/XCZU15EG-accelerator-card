@@ -169,7 +169,7 @@
 - `Buck_steady.dat` SHA-256 `F650ED242808A498D87EF16A6A988EEDB6F9D56B8B48ABE79ED7D33DB610A349`
 - `Steady_State_2Phase.net` SHA-256 `A90AC1BBC422EBC9FCD596C9318BE0B045AB587CE62D948FFCE1CC9C1C05CC1F`
 
-1. 复制 [TI 两相工程目录](../../resource/TPS546D24A/simulation/slum708/TPS546D24A_PSPICE_2PHASE_TRANS/)，在 Capture 打开副本的 OPJ。库签名日志为 `Signature valid.`，校验前后 LIB 的 SHA-256 均为 `D25D2E36AD42C315D4CABD7CE95C750EA48754ECAC863447CABDB2F9A4FB0B52`。保留 Capture 配套生成的 `.libsig`，未单独验证它对崩溃的影响。
+1. 在 Capture 打开 [TI 两相工程](../../sim/ti-reference/TPS546D24A_TRANS.opj)。库签名日志为 `Signature valid.`，校验前后 LIB 的 SHA-256 均为 `D25D2E36AD42C315D4CABD7CE95C750EA48754ECAC863447CABDB2F9A4FB0B52`。保留 Capture 配套生成的 `.libsig`，未单独验证它对崩溃的影响。
 2. 顶部 Active Profile 选 `Steady_State_2Phase-Buck_steady`，打开对应 PAGE1，执行 PSpice → Run。选中工程树里的配置名不保证切换活动配置。检查 `Steady_State_2Phase.net` 和 `Buck_steady/Buck_steady.cir` 是否依次生成。
 3. 原厂参考为 12 V → 0.8 V、20 mΩ 电阻负载（额定 40 A）、每相 150 nH / 0.15 mΩ。全局 `STEADY_STATE=1`，两个实例都传 `SS={STEADY_STATE}`、`PINSTRAP=1`、`PHASE=0`、`FAULT_IGNORE=1`。此时频率和相位参数被引脚模式覆盖，不能直接从 `FREQUENCY=550k` 推断实际频率。参考工况不验证保护。
 4. 保留本地模型库、`nom_pspti.lib` 和 `nom.lib` 的加载顺序，以及 `ADVCONV`、`FILEMODELSEARCH`、`ABSTOL=1n`、`ITL1/2/4=500/50/40` 和 `.PROBE64`。`.TRAN 0 0.2m 0.19m 15n` 只保存最后 10 µs，前 190 µs 内 DAT 为零字节不能判为失败。
@@ -185,33 +185,17 @@
 
 若某阶段失败，保留 CIR、NET、OUT、签名日志及该次崩溃记录，回退到上一成功阶段逐项比较。独立入口仅做静态核对，原厂工程的结果不能外推到这些入口。
 
-### P0-000 首选入口 · Capture 工程
+### Capture 工程入口
 
-1. 用 PSpice for TI 的 **File → Open → Project** 打开 [TPS546D24A_TRANS.opj](pspice/TPS546D24A_TRANS.opj)。原厂工程与设计副本同名，确认路径位于本报告的 `pspice` 子目录。保留同目录的 DSN、OLB、LIB、LIBsig 及整个 `TPS546D24A_TRANS-PSpiceFiles` 文件夹。
-2. 展开 **Design Resources → TPS546D24A_TRANS.DSN → Steady_State_2Phase → PAGE1**，双击 PAGE1。若视图空白，使用 **View → Zoom → All**。顶部 **Active Profile** 应为 `Steady_State_2Phase-Buck_steady`。选错时在 Simulation Profiles 下右键该配置选 Make Active。
-3. 执行 **PSpice → Run**。稳态分析 300 µs，保存 200–300 µs，最大步长 15 ns。刚开始 DAT 为空时看 Output Window 的进度。用 `JOB CONCLUDED`、非空 DAT 和波形判断运行结果。原厂 Probe 配置保留了 VOUT、负载电流、两相电感电流、SW、SW_P2 和 PVIN。稳态通过后再切换 `Startup_2phase-STARTUP`，该配置从 0 跑到 5 ms，保存全程。
-4. 在 [稳态结果目录](pspice/TPS546D24A_TRANS-PSpiceFiles/Steady_State_2Phase/Buck_steady/) 查看 `Buck_steady.out` 和 `Buck_steady.dat`。在 `pspice` 目录执行 `powershell -NoProfile -File .\check_netlist.ps1` 可检查 Capture 生成的稳态 NET，启动配置加 `-Schematic Startup_2phase`。脚本检查参数及实例数量，不判定波形。
+[工程与运行说明](../../README.md) · [TI 对照](../../sim/ti-reference/TPS546D24A_TRANS.opj) · [VCCINT 自研](../../sim/vccint/TPS546D24A_TRANS.opj)
 
-工程基于 TI SLUM708 两相拓扑，直接修改了二进制 DSN 副本的属性和缓存。已静态回读两页属性、核对项目引用，并用合成输入测试检查脚本。尚未由 Capture 打开、重建网表或求解该副本。不要从原始 OLB 更新设计缓存，否则可能恢复原厂补偿默认值。
-
-| 项目 | Capture 工程设置 |
-|---|---|
-| 输入与负载 | 12 V → 0.85 V，`Rload={VOUT/ILOAD}`，50 A 标称即 17 mΩ。启动时负载电流随输出电压变化 |
-| 开关与补偿 | 每相 550 kHz、270 nH、1.5 mΩ，`PINSTRAP=0`，U1/U2 `PHASE=0`，由堆叠配置产生 180° 交错、`FAULT_IGNORE=0`，§3.2 的 COUT-A 优化补偿，需以 SW 波形确认相位 |
-| 输出电容 | 原图 30 个并联 CESR 支路各设 50 µF / 45 mΩ，合计 1.50 mF / 1.5 mΩ。仅代表有效容量和 ESR，不能据此采购 30 颗电容 |
-| 时序与限制 | TON_RISE、TOFF_FALL 均为 3 ms，TON_DELAY 为 0.4 ms。保留原厂输入、使能及部分引脚网络。参数模式不验证 #18 或引脚软启动档位，不能替代无主控冷启动测试 |
-
-### 早期独立 CIR 对照入口
-
-直接打开 [P0-000.cir](pspice/P0-000.cir)。该独立网表从 `nom_pspti.lib` 加载本机 TI 库中的 `TPS546D24A_TRANS`，本机模型哈希与原厂对照一致。无需临时工程或配套 NET。它使用原厂模型的简化接线、理想输入源、合并输入电容、直接供电的 AVIN、参数化补偿和 17 mΩ 电阻负载。电感初值各 25 A，输出电容初值 0.85 V。该用例不验证冷启动、完整板级接线或 #18 引脚补偿。
-
-检查同目录下的 OUT 日志和 CSD 波形。只保存 200–300 µs，建议检查末 20 个周期的 VOUT、SW、SW_P2、I(L1)、I(L2)、PGOOD 和 VSHARE。无输出时先确认任务是否启动，不能将缺少弹窗记为模型崩溃。
+稳态分析 300 µs，保存 200–300 µs，最大步长 15 ns。自研工程使用 17 mΩ 电阻负载、每相 550 kHz 和 270 nH，30 个 50 µF / 45 mΩ 支路并联。保留现有 DSN 缓存，避免从原厂 OLB 恢复默认补偿。
 
 ## 7. 数据与文件
 
 - 本计划：[pspice-simulation-plan.md](pspice-simulation-plan.md)
 - 工况矩阵：[data/pspice_case_matrix.csv](data/pspice_case_matrix.csv)
-- 运行后建议目录：`reports/vccint-first-simulation/pspice/<case_id>/`（`.cir`、`.out`、`.csd`），解析后的 CSV 放 `data/`，图放 `figures/`。
+- 运行后建议目录：`reports/vccint-pspice-simulation/raw/<case_id>/`（`.cir`、`.out`、`.csd`），解析后的 CSV 放 `data/`，图放 `figures/`。
 - 记录项：PSpice 版本、模型库版本/校验和、日期、`.out` 中 `JOB STATISTICS SUMMARY` 的求解时间、是否收敛。
 - 将已完成工况的仿真结果及限制同步到 [report_zh.md](report_zh.md) 和 [report_en.md](report_en.md)，标记为 simulated。
 
@@ -248,7 +232,7 @@
 | PMB_CLK / PMB_DATA / SMB_ALRT / PGOOD | 按系统接口连接 | 短 PGND，不能接到主机系统总线 |
 | EN/UVLO、SYNC、VSHARE、BCX_CLK、BCX_DAT | 与 U2 形成堆叠连接 | 接主机对应信号 |
 
-P0-001 只把原始失败网表中的 U1 MSEL2 分压 `21.5 kΩ / 4.64 kΩ` 删除，以 1 MΩ 到 BP1V5 表示数据手册允许的悬空等效，并把模型中的 U2 `PHASE` 恢复为 0，让从机堆叠配置负责交错。550 kHz、270 nH、COUT-A、补偿参数和保护参数均保持不变。该用例用于隔离堆叠配置，不能把 1 MΩ 直接作为生产 BOM 器件。
+当前自研工程将 U1 MSEL2 设为 UniqueNet 悬空，将 U2 MSEL1 接地，保留 PHASE=0/180。旧版独立 CIR 已归档。
 
 ## Unified design baseline: 550 kHz two-phase stack
 
@@ -268,4 +252,4 @@ The following is the single current design baseline. `target` is a design target
 | Output capacitors | COUT-A first choice, 1.50 mF effective and 1.5 mΩ equivalent ESR. COUT-B is a 2.20 mF alternative | Shared output | assumed |
 | Compensation | Power-on default #18, code `22 14 48 2C 84`. PSpice uses explicit equivalent parameters for diagnosis | Receives master settings over BCX | target / assumed |
 
-In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0` and explicit compensation are diagnostic model controls. The stack strap selects the 180deg interleave. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. P0-001 changes only the MSEL2 stack configuration. Compensation and magnetics remain unfrozen until it passes.
+In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0/180` and explicit compensation are diagnostic model controls. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. The current VCCINT project changes both U1 MSEL2 and U2 MSEL1. Compensation and magnetics remain unfrozen until it passes.

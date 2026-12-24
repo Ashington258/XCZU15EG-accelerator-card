@@ -66,11 +66,11 @@
 
 ## 复现步骤
 
-1. 用 [Capture 工程](../vccint-first-simulation/pspice/TPS546D24A_TRANS.opj) 选 Steady_State_2Phase 为根和 Buck_steady 为活动配置，运行 PSpice → Run。重新运行前保存 DAT。
+1. 使用[归档网表](att_002_capture.net)和原始波形 `raw/p0-000/Buck_steady.dat` 复核 P0-000。[当前自研工程](../../sim/vccint/TPS546D24A_TRANS.opj) 已修改引脚连接。
 2. 在报告目录执行以下命令。默认用 CSV 复绘。仅在原始 DAT 哈希匹配时加 --extract。使用 Python 3.12.16、NumPy 2.5.5、Matplotlib 3.11.2 及本机样式脚本。
 
 ~~~powershell
-powershell -File ..\vccint-first-simulation\pspice\check_netlist.ps1 -Netlist .\att_002_capture.net
+powershell -File ..\..\sim\vccint\check_netlist.ps1 -Netlist .\att_002_capture.net
 python .\vccint_pspice_simulation_plots.py
 ~~~
 
@@ -96,11 +96,7 @@ P0-000 ????????????? [vccint_single_variable_diagnostic_matrix.md](vccint_single
 
 ## 数据手册约束下的两相收束判断
 
-数据手册 Table 7-5 和 §8.3.12 已经明确了当前最重要的修正。两相堆叠时，U1 的 MSEL2 必须悬空，U2 的 MSEL2 必须短接 PGND。当前失败网表仍然使用旧参考工程的 U1 MSEL2 分压 `21.5 kΩ / 4.64 kΩ`，所以它不能作为正确的两相生产配置。该接法会改变 STACK_CONFIG、软启动和过流阈值，能够合理解释从机没有承担输出电流。
-
-550 kHz 保持不变。MSEL1 仍采用 U1 `26.1 kΩ` 到 AGND、top open 的 pin-strap #18。U2 的 MSEL1 不使用。第一修正版 P0-001 只修正 MSEL2 堆叠配置，保持 270 nH、COUT-A、当前参数化补偿和保护参数不变。若 P0-001 恢复均流，再单独验证补偿。若仍失败，下一步只恢复 TI 参考补偿，不能同时改变电感和电容。
-
-P0-001 网表见 [diagnostics/P0-001_datasheet_stack.cir](diagnostics/P0-001_datasheet_stack.cir)。
+[自研工程](../../sim/vccint/TPS546D24A_TRANS.opj) 相对 P0-000 同时改动 U1 MSEL2（悬空）和 U2 MSEL1（接地），保留 PHASE=0/180。TI 对照也使用原分压，当前证据不能将均流异常归因于分压。
 
 ## 统一设计基线：550 kHz 两相堆叠
 
@@ -120,4 +116,4 @@ P0-001 网表见 [diagnostics/P0-001_datasheet_stack.cir](diagnostics/P0-001_dat
 | 输出电容 | COUT-A 首选，1.50 mF 有效值、1.5 mΩ 等效 ESR；COUT-B 为 2.20 mF 备选 | 共用输出 | assumed |
 | 补偿 | 上电默认 #18，代码 `22 14 48 2C 84`；PSpice 暂用显式等效参数 | 从 BCX 接收 | target / assumed |
 
-PSpice 模型中 U1/U2 的 `PINSTRAP=0`、`PHASE=0/180` 和显式补偿仅用于模型诊断。它们不能替代板级 MSEL1/MSEL2、BCX 和 pin-strap 行为。P0-001 只验证 MSEL2 堆叠配置，未通过前不得冻结补偿和磁件。
+PSpice 模型中 U1/U2 的 `PINSTRAP=0`、`PHASE=0/180` 和显式补偿仅用于模型诊断。它们不能替代板级 MSEL1/MSEL2、BCX 和 pin-strap 行为。当前自研工程同时改变 U1 MSEL2 和 U2 MSEL1，未通过前不得冻结补偿和磁件。

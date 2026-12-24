@@ -2,21 +2,21 @@
 
 @Settings: 0 1
 @General:
-ProfileName= "Buck_steady" 
-ProfileFile= "Buck_steady.sim" 
-Connectivity= "Steady_State_2Phase.net" 
-NetlistFile= "Buck_steady.cir" 
-DataFile= "Buck_steady.dat" 
-OutFile= "Buck_steady.out" 
+ProfileName= "STARTUP" 
+ProfileFile= "STARTUP.sim" 
+Connectivity= "Startup_2phase.net" 
+NetlistFile= "STARTUP.cir" 
+DataFile= "STARTUP.dat" 
+OutFile= "STARTUP.out" 
 Notes=
 @#$BEGINNOTES
 @#$ENDNOTES
 @End General
 @Analysis: 0 1
 +0 0 0 0 
-+0 "300u" 
++0 "0.9m"
 +1 "" 
-+2 "200u" 
++2 "0" 
 +3 "15n" 
 +4 "" 
 +5 "" 

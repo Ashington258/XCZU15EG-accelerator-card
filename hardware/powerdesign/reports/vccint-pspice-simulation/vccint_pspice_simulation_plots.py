@@ -12,7 +12,7 @@ import sci_style as ss
 
 ROOT = Path(__file__).resolve().parent
 CSV = ROOT / 'vccint_pspice_simulation_data.csv'
-DAT = ROOT.parent / 'vccint-first-simulation/pspice/TPS546D24A_TRANS-PSpiceFiles/Steady_State_2Phase/Buck_steady/Buck_steady.dat'
+DAT = ROOT / 'raw/p0-000/Buck_steady.dat'
 NAMES = 'Time V(VOUT) I(Rload) I(L1:IN) I(L2:IN) V(SW) V(SW_P2) V(PGOOD) V(PGOOD_P2) V(VSHARE) V(PVIN) V(SYNC) V(VDD5) V(VDD5_P2)'.split()
 
 

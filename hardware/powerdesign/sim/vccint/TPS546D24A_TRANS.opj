@@ -1,5 +1,6 @@
 (ExpressProject "TPS546D24A_TRANS"
   (ProjectVersion "19981106")
+  (SoftwareVersion "23.1-2024 S001-[12/23/26]")
   (ProjectType "Analog or A/D Mixed Mode")
   (Folder "Design Resources"
     (Folder "Library"
@@ -11,7 +12,10 @@
     (BuildFileAddedOrDeleted "x")
     (CompileFileAddedOrDeleted "x")
     (RootChangedForceReNetlist "x")
-    (PSPICE_Regenerate_Netlist_Flag "TRUE"))
+    (PSPICE_Regenerate_Netlist_Flag "TRUE")
+    (DOCKED "TRUE")
+    (DOCKING_POSITION "59420"))
+  (Folder "Layout")
   (Folder "Outputs")
   (Folder "PSpice Resources"
     (Folder "Simulation Profiles"
@@ -35,14 +39,5 @@
     (Folder "Include Files"
       (Sort User)))
   (DefaultLibraryBrowseDirectory "library\PSpice")
-  (GlobalState
-    (FileView
-      (Path "Design Resources"))
-    (HierarchyView)
-    (Doc
-      (Type "COrCapturePMDoc")
-      (Frame
-        (Placement "44 0 1 -1 -1 -8 -30 0 260 0 328"))
-      (Tab 0)))
-  (MPSSessionName "x0252215")
-  (ISPCBBASICLICENSE "false"))
+  (Folder "Logs")
+  (PartMRUSelector))

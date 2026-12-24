@@ -113,7 +113,7 @@ The calculation script and input data are [plot_baseline.py](scripts/plot_baseli
 
 The [switching check](data/vccint_interleaved_check.cir) imposes ideal 550 kHz PWM with 180° interleaving, 1 ns edges, 270 nH and 1.5 mΩ DCR per phase, 1.5 mΩ bank ESR and a resistive load. Duty includes winding drop, so the 0.85 V mean is set by construction. This explains the higher phase ripple than the zero-DCR 5.32 A estimate. The two banks give nearly identical ripple at equal ESR. Compare load steps before selecting a bank. The imposed timing and matched phases cannot verify controller operation or current sharing.
 
-Run `ngspice -b vccint_interleaved_check.cir` in `data` to regenerate the [last 20 cycles of measurements](data/vccint_interleaved_check.txt) at a 0.5 ns maximum step. Reducing the step from 2 ns changed output ripple by at most 0.071 mV. The separate [PSpice P0-000 case](pspice/P0-000.cir) has no confirmed solver output yet.
+Run `ngspice -b vccint_interleaved_check.cir` in `data` to regenerate the [last 20 cycles of measurements](data/vccint_interleaved_check.txt) at a 0.5 ns maximum step. Reducing the step from 2 ns changed output ripple by at most 0.071 mV. The [P0-000 netlist](../vccint-pspice-simulation/att_002_capture.net) is archived.
 
 ### Calculated results
 
@@ -240,7 +240,7 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 
 ## Reproduction steps
 
-1. Open `resource/TPS546D24A/simulation/slum708/TPS546D24A_PSPICE_2PHASE_TRANS/TPS546D24A_TRANS.OPJ` in a runnable TI PSpice environment.
+1. Open [VCCINT](../../sim/vccint/TPS546D24A_TRANS.opj) in a runnable TI PSpice environment.
 2. Confirm that `TPS546D24A_TRANS.LIB` and `TPS546D24ARVF_TRANS.OLB` are associated correctly.
 3. Set the two-phase parameters to 550 kHz, 0.27 µH per phase, and 0.85 V total output target (PSpice model `PINSTRAP=0`, `FREQUENCY=550K`; compensation parameters per the section 9 mapping table).
 4. Set 12 V input and explicitly define simulation temperature, input tolerance, and load-transient parameters.
@@ -256,7 +256,7 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 
 - [VCCINT first-pass design-input table](../../vccint-design-inputs.md)
 - [VCCINT schematic design package](../../vccint-schematic-design-package.md)
-- [VCCINT two-phase Capture project (0.85 V, 50 A, pending execution)](pspice/TPS546D24A_TRANS.opj)
+- [VCCINT two-phase Capture project (0.85 V, 50 A)](../../sim/vccint/TPS546D24A_TRANS.opj)
 - [VCCINT PSpice simulation plan and run instructions](pspice-simulation-plan.md)
 - [PSpice case matrix](data/pspice_case_matrix.csv)
 - [VCCINT BOM](../../../bom/vccint-bom.csv)
@@ -276,7 +276,7 @@ Raw results are in [vccint_ngspice_mismatch.csv](data/vccint_ngspice_mismatch.cs
 - [F-001 PNG](figures/F-001_inductor_ripple_baseline.png)
 - [F-002 PDF](figures/F-002_ripple_ratio_60A.pdf)
 - [F-002 PNG](figures/F-002_ripple_ratio_60A.png)
-- [TPS546D24A simulation project](../../resource/TPS546D24A/simulation/slum708/TPS546D24A_PSPICE_2PHASE_TRANS/TPS546D24A_TRANS.OPJ)
+- [TPS546D24A simulation project](../../sim/ti-reference/TPS546D24A_TRANS.opj)
 
 ## Assumptions and TBD
 
@@ -314,9 +314,4 @@ The following is the single current design baseline. `target` is a design target
 | Output capacitors | COUT-A first choice, 1.50 mF effective and 1.5 mΩ equivalent ESR. COUT-B is a 2.20 mF alternative | Shared output | assumed |
 | Compensation | Power-on default #18, code `22 14 48 2C 84`. PSpice uses explicit equivalent parameters for diagnosis | Receives master settings over BCX | target / assumed |
 
-In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0/180` and explicit compensation are diagnostic model controls. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. P0-001 changes only the MSEL2 stack configuration. Compensation and magnetics remain unfrozen until it passes.
-## Standardized Capture project
-
-The runnable project structure is documented in [standardized/README.md](pspice/standardized/README.md). The current case instructions are [run-P0-001.md](pspice/standardized/docs/run-P0-001.md) and [P0-001-datasheet-stack.md](pspice/standardized/docs/P0-001-datasheet-stack.md). The parent `pspice/TPS546D24A_TRANS.opj` remains the golden baseline and must not be used for P0-001.
-
-> Important status note: the standardized directories are structural working copies. The copied DSN is not electrically prevalidated as P0-001. Capture must regenerate the NET after the documented edits, and the resulting OUT/DAT must be checked before treating the case as a new simulation.
+In the PSpice model, U1/U2 `PINSTRAP=0`, `PHASE=0/180` and explicit compensation are diagnostic model controls. They do not replace board MSEL1/MSEL2, BCX or pin-strap behavior. The current VCCINT project changes both U1 MSEL2 and U2 MSEL1. Compensation and magnetics remain unfrozen until it passes.

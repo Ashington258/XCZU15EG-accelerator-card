@@ -21,7 +21,7 @@
 | 器件引脚号和网络连接 | **不给出** | 数据手册 Table 5-1 / Table 7-5 给出；本文件整理成 [vccint-pin-connections.csv](../schematic/vccint/vccint-pin-connections.csv) |
 | PCB 封装/焊盘 | **不给出** | 数据手册 RVF0040A 封装图（5.0 × 7.0 mm，40 pin，0.5 mm pitch，带散热焊盘） |
 | 原理图/布局检查清单 | 给出 | `Schematic Checklist`、`Layout Checklist` 两个页签，是检查表而不是图纸 |
-| 仿真模型 | 另给 | TI PSpice 工程 `TPS546D24A_TRANS.OPJ` / `.LIB` / `.OLB`；`.DSN` 是二进制原理图，NGSpice 不能执行 |
+| 仿真模型 | 另给 | TI PSpice 工程 `TPS546D24A_TRANS.opj` / `.LIB` / `.OLB`；`.DSN` 是二进制原理图，NGSpice 不能执行 |
 
 因此后续流程是：**本文件的外部参数表 + 引脚连接表 + 数据手册 Figure 8-11 拓扑 → 画原理图 → 用封装图建 RVF0040A 封装和选无源器件封装 → 按第 9 节把参数填进 PSpice 工程**。
 
@@ -279,7 +279,7 @@ PVIN_12V ──┬── U1 PVIN(21-25) ── U1 SW(8-12) ── L1 ──┐
 
 ## 9. 填进 PSpice 仿真的参数映射
 
-现有 TI PSpice 工程：`resource/TPS546D24A/simulation/slum708/TPS546D24A_PSPICE_2PHASE_TRANS/TPS546D24A_TRANS.OPJ`，模型子电路为 `TPS546D24A_TRANS`（见 `TPS546D24A_TRANS.LIB`）。模型说明指出：要使用参数方式而不是引脚配置，设 `PINSTRAP=0`。
+现有 TI PSpice 工程：`sim/ti-reference/TPS546D24A_TRANS.opj`，模型子电路为 `TPS546D24A_TRANS`（见 `TPS546D24A_TRANS.LIB`）。模型说明指出：要使用参数方式而不是引脚配置，设 `PINSTRAP=0`。
 
 | PSpice 模型参数 | COUT-A（60 A/550 kHz 工况） | COUT-B | 说明 |
 |---|---:|---:|---|
@@ -400,7 +400,7 @@ PVIN_12V ──┬── U1 PVIN(21-25) ── U1 SW(8-12) ── L1 ──┐
 - [VCCINT 引脚连接表](../schematic/vccint/vccint-pin-connections.csv)
 - [VCCINT BOM](../bom/vccint-bom.csv)
 - [TI TPS546D24A 数据手册（PDF）](resource/TPS546D24A/datasheet/tps546d24a.pdf)
-- [TI 两相 PSpice 工程](resource/TPS546D24A/simulation/slum708/TPS546D24A_PSPICE_2PHASE_TRANS/TPS546D24A_TRANS.opj)
+- [TI 两相 PSpice 工程](sim/ti-reference/TPS546D24A_TRANS.opj)
 - [第一轮仿真报告](reports/vccint-first-simulation/report_zh.md)
 
 ## 2026-12-23 两相参数收束
@@ -417,4 +417,4 @@ PVIN_12V ──┬── U1 PVIN(21-25) ── U1 SW(8-12) ── L1 ──┐
 | PMB_CLK / PMB_DATA / SMB_ALRT / PGOOD | 按系统接口连接 | 短 PGND，不能接到主机系统总线 |
 | EN/UVLO、SYNC、VSHARE、BCX_CLK、BCX_DAT | 与 U2 形成堆叠连接 | 接主机对应信号 |
 
-P0-001 只把原始失败网表中的 U1 MSEL2 分压 `21.5 kΩ / 4.64 kΩ` 删除，以 1 MΩ 到 BP1V5 表示数据手册允许的悬空等效，并把模型中的 U2 `PHASE` 恢复为 0，让从机堆叠配置负责交错。550 kHz、270 nH、COUT-A、补偿参数和保护参数均保持不变。该用例用于隔离堆叠配置，不能把 1 MΩ 直接作为生产 BOM 器件。
+当前自研工程将 U1 MSEL2 设为 UniqueNet 悬空，将 U2 MSEL1 接地，保留 PHASE=0/180。旧版独立 CIR 已归档。
