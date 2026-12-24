@@ -1,0 +1,23 @@
+metric,value,unit,evidence,condition,source
+VIN,12,V,assumed+simulated,nominal parameter,.PARAM vin=12 and initial transient PVIN
+VOUT_COMMAND,0.85,V,target+assumed,nominal parameter,.PARAM vout=0.85 and VOUT_COMMAND={VOUT}
+ILOAD,50,A,assumed+calculated,nominal resistive load,.PARAM iload=50
+RLOAD,0.017,ohm,calculated,0.85 V / 50 A,R_Rload={VOUT/ILOAD}
+POUT_NOMINAL,42.5,W,calculated,0.85 V and 50 A,VOUT_COMMAND*ILOAD
+DUTY_IDEAL,0.0708333,ratio,calculated,ideal buck at 12 V to 0.85 V,VOUT/VIN
+PHASE_COUNT,2,count,simulated,PHASE=0 and PHASE=180,X_U1 and X_U2
+SWITCHING_FREQUENCY,550,kHz,assumed+simulated,controller parameter,FREQUENCY=550k
+INDUCTANCE_PER_PHASE,270,nH,assumed,each phase,X_L1 and X_L2
+DCR_PER_PHASE,1.5,mohm,assumed,each phase,LDCR parameters
+TRAN_START,0,s,simulated,transient analysis,.TRAN 0 300u 200u 15n
+TRAN_STOP,300,us,simulated,transient analysis,.TRAN 0 300u 200u 15n
+TRAN_PRINT_START,200,us,simulated,transient analysis,.TRAN 0 300u 200u 15n
+MAX_STEP,15,ns,simulated,transient analysis,.TRAN 0 300u 200u 15n
+TEMPERATURE,27,degC,simulated,initial transient solution,Buck_steady.out
+INITIAL_PVIN,12,V,simulated,initial transient solution,Buck_steady.out
+INITIAL_VOUT,0.7783,V,simulated,initial transient solution,Buck_steady.out
+INITIAL_EN,2.990,V,simulated,initial transient solution,Buck_steady.out
+INITIAL_SOURCE_CURRENT,-315.8,A,simulated_untrusted,initial transient solution,Buck_steady.out
+INITIAL_TOTAL_POWER,3790,W,simulated_untrusted,initial transient solution,Buck_steady.out
+SIMULATOR_EXIT_CODE,0,code,simulated,job metadata,Buck_steady.json
+JOB_TIME,1885.06,s,simulated,job statistics,Buck_steady.out
