@@ -28,6 +28,7 @@
 - [VCCINT 第一轮设计输入冻结表](vccint-design-inputs.md)
 - [VCCINT TI 计算器回填结果](calculator-results/vccint-calculator-results.md)
 - [VCCINT 外部电路与原理图设计包](vccint-schematic-design-package.md)（外部参数、引脚连接、封装、配置码和仿真参数映射）
+- [TPS546D24A 两相堆叠引脚配置与原理图设计指南](tps546d24a_pin_configuration_guide_zh.md)（逐引脚定义、TI 参考设计引导和本项目 U1/U2 目标连接）
 - [VCCINT PSpice 仿真计划](reports/vccint-first-simulation/pspice-simulation-plan.md)（PSpice for TI 23.1 环境预检、测试平台、工况矩阵）
 - [VCCINT 第一轮两相 Stack 仿真报告](reports/vccint-first-simulation/report_zh.md)
 - [VCCINT 两相稳态 PSpice 仿真核对报告（P0-000）](reports/vccint-pspice-simulation/vccint_pspice_simulation_report_zh.md)（求解完成，稳压和均流未通过）
