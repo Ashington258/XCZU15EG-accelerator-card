@@ -58,6 +58,42 @@
 
 ![F-001](fig_001_steady_state_en.png)
 
+## 根因核对与网表审查
+
+### 已确认的网表/仿真文件问题
+
+| ID | 发现 | 网表证据 | 数据手册对照 | 影响判断 |
+|---|---|---|---|---|
+| R-001 | 两颗器件的 BCX_CLK 和 BCX_DAT 都被写成 `NC NC` | `X_U1`、`X_U2` 的第 4、5 个引脚参数均为 `NC NC` | 数据手册将 BCX_CLK/BCX_DAT 定义为 stacked devices 之间的 back-channel communication，并要求堆叠器件连接 | **高置信度根因**。堆叠状态、同步和主从通信可能无法建立，足以导致不切换、内部状态异常和偏置不收敛 |
+| R-002 | U2 的 ADRSEL_P2 悬空 | `X_U2 ADRSEL_P2 0 PVIN ...`，网表没有 ADRSEL_P2 到 AGND 的电阻或 0Ω 连接 | 当前设计基线要求 U1 ADRSEL auto-detect、U2 ADRSEL 接 PGND。ADRSEL 参与 SYNC/主从配置 | **高置信度配置错误**。从机同步角色未按设计固定，可能与 R-001 共同造成堆叠启动失败 |
+| R-003 | 稳态输入源不是明确的 DC 源 | `V_V1 PVIN 0` 后面只有 `PULSE {STEADY_STATE*VIN} {VIN} 10u 10u`，在 `STEADY_STATE=1` 时为 `PULSE 12 12 10u 10u`，且未给出完整脉冲宽度/周期 | 稳态 profile 应使用明确的 DC 12V。启动 profile 应单独定义完整的输入上升沿 | **中高置信度诱因**。输入没有实际跃迁，PSpice 初始偏置与伪瞬态初始化意图不清晰，建议立即改为 `DC {VIN}` |
+| R-004 | AVIN 直接连接 PVIN，没有串联 RC 滤波电阻 | `X_U1 ... PVIN ...`、`X_U2 ... PVIN ...`，未看到 AVIN 独立节点和 1–10Ω 串联电阻 | 数据手册允许 AVIN/PVIN 同源，但建议使用 1–10Ω 和至少 10µs RC 滤波降低 PVIN 开关噪声 | **中等诱因**。12V 直流工作点在范围内，因此不是输入电压越界错误，但会降低模型和实际电路的抗噪声裕量 |
+| R-005 | `PINSTRAP=0` 时，网表中的 MSEL/VSEL 硬件连接不参与模型参数选择 | U1/U2 都显式设置 `PINSTRAP=0`、`VOUT_COMMAND`、`FREQUENCY`、`PHASE` 等参数 | TI 模型说明明确写出 `PINSTRAP=0` 使用参数，`PINSTRAP=1` 才使用 pin strap | **不是本次异常的首要原因**。U1 MSEL2 悬空、U2 MSEL1 接地的差异仍需修正为真实硬件设计，但在当前 PSpice 参数模式下不能解释全部异常 |
+
+### 已确认正确或基本合理的部分
+
+- `AVIN=PVIN=12V` 没有违反器件 4–16V 单源工作范围。缺少 RC 滤波属于实现和噪声裕量问题。
+- EN 分压 `30.1kΩ/7.5kΩ` 在 12V 下约为 `2.99V`，高于数据手册约 `1.05V` 的 EN/UVLO 启动门槛。
+- U1 的 GOSNS 通过 `49.9Ω` 拉到地，U2 的 GOSNS 通过 `10kΩ` 拉到 BP1V5，符合主机/从机识别方向。
+- 两颗器件共用 VSHARE 并各有 `33pF` 到地，连接方向合理。
+- 30 个 `50µF/45mΩ` 输出电容单元并联，模型等效约为 `1.5mF` 和 `1.5mΩ`，与 COUT-A 初始模型一致。
+- `ILOAD=50A`、`IOUT_OC_FAULT_LIMIT=52A` 是总负载与单相保护阈值的组合，理论上没有因为 50A 总负载直接触发 52A 单相限流的理由。
+
+### 根因结论
+
+本次异常最可能是 **堆叠通信/主从配置没有在网表中实现**，其中 `BCX_CLK/BCX_DAT=NC` 是首要问题，`U2 ADRSEL_P2` 悬空是第二个明确问题。`PULSE 12 12 10u 10u` 则使稳态初始化更加不可靠。三者叠加能够解释日志中 `SYNC=0`、开关节点接近 0、内部状态大量成倍跳变以及受控源出现 `kA` 级候选电流。
+
+当前证据不支持把异常归因于 12V 输入越界、50A 负载过大、输出电容数量或 550kHz 频率本身。
+
+### 建议的修复顺序
+
+1. 在原理图和网表中将 U1/U2 的 BCX_CLK、BCX_DAT 分别互连，不要保留 `NC NC`。
+2. 将 U2 ADRSEL_P2 按数据手册和设计基线接到 AGND，优先使用明确的 0Ω 网络，而不是悬空节点。
+3. 将稳态输入源改成明确的 `V_V1 PVIN 0 DC {VIN}`。启动仿真单独使用完整 `PULSE` 参数，不要共用 steady-state profile。
+4. 为 AVIN 建立独立节点，按数据手册加入 1–10Ω 串联电阻和至少 1µF 旁路。若暂时只验证模型，可先固定 AVIN=PVIN，再单独做 RC 影响对比。
+5. 重新生成 netlist，先运行 12V/0.85V/低负载冷启动，再恢复 50A。必须先消除 `transient bias point calculation`、`supply currents` 和 `devices failed to converge`，再分析波形。
+6. 重新检查 `SYNC`、`VSHARE`、`I(L1:IN)`、`I(L2:IN)` 和 `VOUT`。确认两相均有开关动作后再进行稳态统计。
+
 ## 风险、限制与未验证项
 
 - L1 峰值超过候选 Isat 下限 45 A，平均值超过单相 40 A 额定能力。禁止以当前结果批准磁件。无法由此确认饱和或保护动作。
