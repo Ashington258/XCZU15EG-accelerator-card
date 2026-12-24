@@ -12,11 +12,14 @@
     (BuildFileAddedOrDeleted "x")
     (CompileFileAddedOrDeleted "x")
     (RootChangedForceReNetlist "x")
-    (PSPICE_Regenerate_Netlist_Flag "TRUE")
+    (PSPICE_Regenerate_Netlist_Flag "FALSE")
     (DOCKED "TRUE")
     (DOCKING_POSITION "59420"))
   (Folder "Layout")
-  (Folder "Outputs")
+  (Folder "Outputs"
+    (File
+       ".\tps546d24a_trans-pspicefiles\steady_state_2phase\steady_state_2phase.net"
+      (Type "Report")))
   (Folder "PSpice Resources"
     (Folder "Simulation Profiles"
       (File.PSpice.{09528990-3187-11D2-BC7B-00A0C90CBF91}
@@ -40,4 +43,34 @@
       (Sort User)))
   (DefaultLibraryBrowseDirectory "library\PSpice")
   (Folder "Logs")
-  (PartMRUSelector))
+  (PartMRUSelector)
+  (MPSSessionName "Ashin")
+  (GlobalState
+    (FileView
+      (Path "Design Resources")
+      (Path "Design Resources"
+         "C:\File\project\XCZU15EG-accelerator-card\hardware\powerdesign\sim\vccint\tps546d24a_trans.dsn")
+      (Path "Design Resources"
+         "C:\File\project\XCZU15EG-accelerator-card\hardware\powerdesign\sim\vccint\tps546d24a_trans.dsn"
+         "Steady_State_2Phase")
+      (Path "Outputs")
+      (Select "Design Resources"
+         "C:\File\project\XCZU15EG-accelerator-card\hardware\powerdesign\sim\vccint\tps546d24a_trans.dsn"
+         "Steady_State_2Phase" "PAGE1"))
+    (HierarchyView)
+    (Doc
+      (Type "COrCapturePMDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 0 200 0 471"))
+      (Tab 0))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 580 24 489")
+        (Scroll "1073 359")
+        (Zoom "100")
+        (Occurrence "/"))
+      (Path
+         "C:\FILE\PROJECT\XCZU15EG-ACCELERATOR-CARD\HARDWARE\POWERDESIGN\SIM\VCCINT\TPS546D24A_TRANS.DSN")
+      (Schematic "Steady_State_2Phase")
+      (Page "PAGE1"))))
