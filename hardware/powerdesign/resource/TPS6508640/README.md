@@ -9,7 +9,7 @@ TPS6508640 的具体 OTP/预编程后缀必须在下单前锁定。通用 TPS650
 ## 官方资料
 
 - [TI TPS650864 产品页](https://www.ti.com/product/TPS650864)
-- [TPS650864 数据手册](https://www.ti.com/lit/gpn/TPS650864)
+- TPS650864 数据手册 [Markdown](datasheet/tps650864.md) · [PDF](datasheet/tps650864.pdf) · [TI 官网](https://www.ti.com/lit/gpn/TPS650864)
 - [TI PSpice for TI](https://www.ti.com/tool/PSPICE-FOR-TI)
 - [TI 参考设计搜索](https://www.ti.com/reference-designs/index.html)
 - [TI 电源管理产品搜索](https://www.ti.com/power-management/overview.html)
@@ -61,7 +61,7 @@ TPS6508640 的具体 OTP/预编程后缀必须在下单前锁定。通用 TPS650
 TPS6508640/
 ├─ README.md
 ├─ simulation/       # PSpice/WEBENCH 文件，由设计者下载
-├─ datasheet/        # 数据手册 PDF，由设计者下载
+├─ datasheet/        # 数据手册 PDF、Markdown 和插图
 └─ reference-design/ # 参考设计文件，由设计者下载
 ```
 

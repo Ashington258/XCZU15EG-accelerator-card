@@ -7,7 +7,7 @@
 ## 官方资料
 
 - [TI 产品页](https://www.ti.com/product/TPS546D24A)
-- [数据手册](https://www.ti.com/lit/gpn/TPS546D24A)
+- 数据手册 [Markdown](datasheet/tps546d24a.md) · [PDF](datasheet/tps546d24a.pdf) · [TI 官网](https://www.ti.com/lit/gpn/TPS546D24A)
 - [TI WEBENCH Power Designer](https://webench.ti.com/wb5/)
 - [TI PSpice for TI](https://www.ti.com/tool/PSPICE-FOR-TI)
 - [TI 参考设计搜索](https://www.ti.com/reference-designs/index.html)
@@ -51,7 +51,7 @@
 TPS546D24A/
 ├─ README.md
 ├─ simulation/       # PSpice/WEBENCH 文件，由设计者下载
-├─ datasheet/        # 数据手册 PDF，由设计者下载
+├─ datasheet/        # 数据手册 PDF、Markdown 和插图
 └─ reference-design/ # 参考设计文件，由设计者下载
 ```
 

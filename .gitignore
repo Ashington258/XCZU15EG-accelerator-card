@@ -98,7 +98,7 @@ hardware/powerdesign/resource/archives/
 # ---- MinerU 转换中间产物 ----
 hardware/powerdesign/resource/datasheet-md/_raw/
 hardware/powerdesign/resource/datasheet-md/_logs/
-# 切片插图需要入库，PetaLinux 段的 images/ 规则会误伤
-!hardware/powerdesign/resource/datasheet-md/*/images/
+# 保留数据手册插图，避免被 PetaLinux 的 images/ 规则忽略
+!hardware/powerdesign/resource/**/datasheet/images/
 hardware/powerdesign/resource/datasheet-md/_sources/mlk-cm05-core-manual-p17-27.pdf
 hardware/powerdesign/resource/datasheet-md/_sources/mlk-cm05-adj-voltage-note.pdf
